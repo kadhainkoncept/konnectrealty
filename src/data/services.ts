@@ -13,6 +13,8 @@ export type Service = {
   heroLead: string
   summary: string
   image: AssetKey
+  /** 3D isometric render from the old site, used in interactive sections. */
+  render: AssetKey
   intro: string[]
   offerLead: string
   offerings: { title: string; text: string }[]
@@ -35,6 +37,7 @@ export const services: Service[] = [
     summary:
       'Konnect property management services in Chennai ensure hassle-free tenant placement, rent collection, and maintenance maximizing returns with ease.',
     image: 'svcPropertyManagement',
+    render: 'isoHouse',
     intro: [
       'Owning a property in Chennai should be rewarding—not time-consuming. At Konnect, we provide professional property management services tailored for today’s homeowners, NRIs, and investors. From finding quality tenants to handling rent, maintenance, and legal documentation, we manage your property like it’s our own—with consistency, care, and complete transparency.',
       'Whether you’re across town or across the globe, our team ensures your asset is secure, income-generating, and always in good hands.',
@@ -79,6 +82,7 @@ export const services: Service[] = [
     summary:
       'Konnect real estate services in Chennai help Homeowners and NRIs with property resale, buying support, and investment guidance delivering smooth, reliable transactions.',
     image: 'svcRealEstate',
+    render: 'isoApartment',
     intro: [
       'Navigating the real estate market requires more than listings and paperwork—it demands local insight, transparent processes, and strategic decision-making. At Konnect, we offer end-to-end real estate services in Chennai for buyers, sellers, landlords, and investors. Whether you’re looking to purchase your first home, sell an existing asset, or build a rental portfolio, our experienced team ensures every transaction is smooth, informed, and aligned with your goals.',
       'With a strong presence across Chennai’s residential and investment corridors, we help you make the right property moves—backed by research, negotiation support, and hands-on coordination.',
@@ -128,6 +132,7 @@ export const services: Service[] = [
     summary:
       'Konnect offers interior design and renovation services in Chennai, transforming properties into functional, stylish spaces that attract tenants and buyers.',
     image: 'svcInteriors',
+    render: 'isoInterior',
     intro: [
       'The way a space looks and feels plays a critical role in its value, usability, and impression. At Konnect, we offer turnkey interior and renovation services in Chennai—blending aesthetics with practical design to bring your vision to life. From space planning and material sourcing to execution and final styling, we create functional, modern interiors that reflect your taste and enhance your property’s appeal.',
       'Whether it’s a rental home, a personal residence, or a commercial space, our experienced team ensures a smooth, fully-managed design journey with quality finishes and zero delays.',
@@ -177,6 +182,7 @@ export const services: Service[] = [
     summary:
       'Scheduled visits, land clearing, fencing and GPS-tagged reports that keep your vacant plot or farmland secure, clean and investment-ready.',
     image: 'svcPlotFarm',
+    render: 'isoVilla',
     // DRAFT: the live page repeats the Real Estate intro here, so this text is new.
     intro: [
       'A vacant plot or farmland is a long-term investment, but left unattended it is exposed to encroachment, overgrowth, illegal dumping and boundary disputes. At Konnect, we offer structured plot and farm maintenance in Chennai and its suburbs, so your land stays protected and its value keeps growing.',

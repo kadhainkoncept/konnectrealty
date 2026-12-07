@@ -4,11 +4,11 @@ import { PageHero } from '../components/sections/PageHero'
 import { StatsBand } from '../components/sections/StatsBand'
 import { Testimonials } from '../components/sections/Testimonials'
 import { ParallaxImage } from '../components/ui/ParallaxImage'
+import { ApartBento, ApproachEditorial, ValuesPanels, WhyChooseScroll } from '../components/sections/AboutSections'
 import { Reveal } from '../components/ui/Reveal'
+import { ScrollWords } from '../components/ui/ScrollWords'
 import { Seo } from '../components/ui/Seo'
-import { TwoTone } from '../components/ui/TwoTone'
-import { aboutWhoWeAre, approach, coreValues, differentiators, whyChoose } from '../data/content'
-import { site } from '../data/site'
+import { aboutWhoWeAre } from '../data/content'
 
 export default function AboutPage() {
   return (
@@ -19,96 +19,37 @@ export default function AboutPage() {
       />
       <PageHero label="About Us" strong="Reliable Management" soft="for Valuable Properties." image="aboutHero" />
 
-      {/* Who we are */}
-      <section className="bg-white py-28 sm:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Reveal className="label">Who We Are</Reveal>
-            <Reveal delay={100} className="mt-12 w-4/5">
-              <ParallaxImage asset="aboutTeam" speed={-0.06} className="aspect-[4/5]" />
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7">
-            <Reveal as="p" className="display-md">{aboutWhoWeAre[0]}</Reveal>
+      {/* Who we are: text centred, photos scattered either side */}
+      <section className="overflow-x-clip bg-white py-28 sm:py-36">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12">
+          <Reveal className="hidden self-start lg:col-span-3 lg:block lg:-rotate-6">
+            <ParallaxImage asset="aboutTeam" speed={0.08} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+          </Reveal>
+          <div className="text-center lg:col-span-6">
+            <Reveal className="inline-flex rounded-full border border-ink/15 px-4 py-1.5 text-sm font-medium text-sand-dark">Who We Are</Reveal>
+            <ScrollWords segments={[{ text: aboutWhoWeAre[0] }]} className="display-md mt-8" />
             {aboutWhoWeAre.slice(1).map((p, i) => (
-              <Reveal key={i} delay={i * 80} as="p" className="mt-8 text-xl leading-relaxed text-ink/65">{p}</Reveal>
+              <Reveal key={i} delay={i * 80} as="p" className="mt-8 text-lg leading-relaxed text-ink/60">{p}</Reveal>
             ))}
-            <Reveal delay={150} className="mt-14">
-              <ParallaxImage asset="aboutDetail" speed={0.08} className="aspect-[4/3]" />
-            </Reveal>
+          </div>
+          <Reveal delay={150} className="hidden self-end lg:col-span-3 lg:block lg:rotate-6">
+            <ParallaxImage asset="aboutDetail" speed={0.1} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+          </Reveal>
+          <div className="grid grid-cols-2 gap-4 lg:hidden">
+            <ParallaxImage asset="aboutTeam" speed={0.06} className="aspect-[4/5] -rotate-3 rounded-[1.25rem]" />
+            <ParallaxImage asset="aboutDetail" speed={0.06} className="mt-10 aspect-[4/5] rotate-3 rounded-[1.25rem]" />
           </div>
         </div>
       </section>
 
-      <StatsBand />
+      <StatsBand variant="bento" tone="cream" />
+      <ValuesPanels />
+      <ApartBento />
+      <WhyChooseScroll />
+      <ApproachEditorial />
 
-      {/* Core values */}
-      <section className="bg-ink py-28 text-white sm:py-36">
-        <div className="container-x">
-          <Reveal><TwoTone strong="Our Core" soft="Values." invert /></Reveal>
-          <div className="mt-16 grid border-t border-white/15 md:grid-cols-2 lg:grid-cols-5">
-            {coreValues.map((v, i) => (
-              <Reveal key={v.title} delay={i * 80} className={`border-b border-white/15 py-10 md:pr-8 ${i ? 'lg:border-l lg:pl-8' : ''}`}>
-                <span className="text-sm text-white/40">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-8 text-2xl font-medium tracking-tight">{v.title}</h3>
-                <p className="mt-4 leading-relaxed text-white/60">{v.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What sets us apart */}
-      <section className="bg-white py-28 sm:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5"><TwoTone strong="What Sets" soft="Us Apart." /></Reveal>
-          <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
-            {differentiators.map((d, i) => (
-              <Reveal as="li" key={d.title} delay={(i % 2) * 80} className="border-t border-ink/15 py-8">
-                <h3 className="text-xl font-medium tracking-tight">{d.title}</h3>
-                <p className="mt-3 text-ink/60">{d.text}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Why owners choose us */}
-      <section className="bg-mist py-28 sm:py-36">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5"><TwoTone strong="Why Property Owners" soft="Choose Konnect Realty." /></Reveal>
-            <Reveal delay={100} as="p" className="text-xl leading-relaxed text-ink/65 lg:col-span-6 lg:col-start-7">{whyChoose.lead}</Reveal>
-          </div>
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {whyChoose.items.map((w, i) => (
-              <Reveal key={w.title} delay={i * 80} className="flex flex-col bg-white p-8">
-                <span className="grid size-11 place-items-center rounded-full border border-ink text-sm">{i + 1}</span>
-                <h3 className="mt-10 text-xl font-medium tracking-tight">{w.title}</h3>
-                <p className="mt-4 leading-relaxed text-ink/60">{w.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Approach */}
-      <section className="bg-white py-28 sm:py-36">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <Reveal className="label lg:col-span-5">Our Approach to Property Management and Real Estate</Reveal>
-          <div className="space-y-8 lg:col-span-7">
-            {approach.map((p, i) => (
-              <Reveal key={i} delay={i * 60} as="p" className={i === 0 ? 'display-md' : 'text-lg leading-relaxed text-ink/65'}>{p}</Reveal>
-            ))}
-            <Reveal className="!mt-14 inline-flex items-center gap-4 rounded-full border border-ink/15 px-6 py-3 text-sm font-medium">
-              <span className="size-2 rounded-full bg-sand-dark" /> {site.membership}
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <Testimonials />
-      <CtaBand strong="Let’s talk about" soft="your property." />
+      <Testimonials variant="wall" />
+      <CtaBand variant="inset" strong="Let’s talk about" soft="your property." marquee={['Reliable Management', 'Valuable Properties']} />
       <ContactSection />
     </>
   )

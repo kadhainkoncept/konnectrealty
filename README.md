@@ -42,7 +42,25 @@ npm run assets    # regenerate ASSETS.md (image shot list) from the manifest
 
 - **Home hero** (`components/sections/HomeHero.tsx`): a pinned scroll scene. The section is about 4 screens tall and the stage stays sticky. Sky, clouds, house, wordmark and fog each move at their own rate, driven by `useScrollProgress`.
 - **Images** (`components/ui/ParallaxImage.tsx`): drift inside their frame as you scroll (`useParallax`).
-- Both use `requestAnimationFrame` and `translate3d`. They only run while on screen, and they switch off for visitors with *reduce motion* enabled.
+- **3D renders** (`public/images/3d/`, from the old site): patterns from 21st.dev, rebuilt without extra libraries.
+  - `ui/TiltCard.tsx`: leans with the mouse, flattens as it scrolls in, floating depth layers, glare.
+  - `sections/HomeShowcase.tsx`: villa with numbered hotspots synced to a list.
+  - `sections/ServicesList.tsx`: render follows the cursor.
+  - `ui/RenderCard.tsx`: used on the service pages.
+- **Scroll animations**:
+  - `ui/ScrollWords.tsx`: words light up as you scroll.
+  - `StepsSection`: a progress line fills as you scroll.
+  - `<Reveal variant="clip">`: image wipe-in.
+- **Section layouts** (inner pages; the home page keeps the originals). Shared sections take a `variant` prop:
+  - `PageHero`: `split` (service pages, with a 3D render) or `center` (blog, FAQs, contact).
+  - `StepsSection`: `timeline` (horizontal track that fills as you scroll).
+  - `CtaBand`: `inset` (rounded card with a scrolling word band).
+  - `FaqSection`: `columns` (two card columns), plus `FaqTabs` on /faqs/ (one FAQPage schema for all tabs).
+  - `StatsBand`: `bento`. `Testimonials`: `wall` (drifting columns; a swipeable row on mobile).
+  - About page (`sections/AboutSections.tsx`): expanding value panels, bento "sets us apart", pinned horizontal "why choose", editorial approach.
+  - Projects: sticky stacking cards; the full story opens in a dialog (`sections/ProjectCard.tsx`).
+  - Service pages: spotlight cards (`ui/SpotlightCard.tsx`). Contact section: info cards and a split form card.
+- These all use `requestAnimationFrame` and `translate3d`. They only run while on screen, and they switch off for visitors with *reduce motion* enabled.
 
 ## Images
 
@@ -58,3 +76,8 @@ Save a file at that path and it appears; until then, a labelled placeholder show
 - [ ] **Privacy policy**: replace the condensed version in `pages/PrivacyPage.tsx` with the full text.
 - [ ] **Hosting**: configure an SPA fallback so every URL serves `index.html` (Netlify `_redirects`, Vercel `rewrites`, or Apache/Nginx rule).
 - [ ] Marked drafts: homepage FAQ #2 (the live site repeats FAQ #1's answer) and the Plot & Farm intro (the live site repeats the Real Estate intro) were rewritten. Review them.
+- [ ] New short lines added with the section redesign (not on the live site). Review them:
+  - About values intro ("Five principles behind…"), in `sections/AboutSections.tsx`.
+  - Stats bento heading "Konnect in numbers." and "Fifteen years of looking after homes…", in `sections/StatsBand.tsx`.
+  - Contact form panel line ("Share a few details…"), in `sections/ContactSection.tsx`.
+  - FAQ help card "Still have questions?", in `sections/FaqSection.tsx`.

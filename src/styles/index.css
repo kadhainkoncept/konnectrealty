@@ -88,13 +88,55 @@
   animation: marquee 45s linear infinite;
 }
 
+/* Vertical loop for testimonial columns; `reverse` runs it downwards. */
+@keyframes marquee-y {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+.animate-marquee-y {
+  animation: marquee-y 60s linear infinite;
+}
+.animate-marquee:hover,
+.animate-marquee:focus-within,
+.animate-marquee-y:hover,
+.animate-marquee-y:focus-within {
+  animation-play-state: paused;
+}
+
+/* Gentle hover-in-place for 3D renders. Animates `translate`, so it stacks with transforms. */
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Image wipe-in for <Reveal variant="clip"> */
+.reveal-clip {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-clip.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-y,
+  .animate-float {
     animation: none;
+  }
+  .reveal-clip {
+    clip-path: none;
+    transition: none;
   }
 }

@@ -29,7 +29,7 @@ export function HomeHero() {
     const mark = ease(seg(p, 0.38, 0.62))
     const fog = seg(p, 0.6, 0.95)
 
-    q('sky').style.transform = `translate3d(0, ${-rise * 6}%, 0) scale(${1.12 - rise * 0.08})`
+    q('sky').style.transform = `translate3d(0, ${-rise * 3}%, 0) scale(${1.12 - rise * 0.04})`
     q('content').style.transform = `translate3d(0, ${-intro * 18}vh, 0) scale(${1 - intro * 0.12})`
     q('content').style.opacity = String(1 - intro)
     q('house').style.transform = `translate3d(-50%, ${38 - rise * 46}%, 0) scale(${1 + rise * 0.35})`
@@ -42,6 +42,9 @@ export function HomeHero() {
     q('fog').style.transform = `translate3d(0, ${(1 - fog) * 30}%, 0)`
     q('whiteout').style.opacity = String(seg(p, 0.9, 1))
     q('cue').style.opacity = String(1 - seg(p, 0, 0.08))
+    // Once fully white, hide the layers so none bleed through at the stage's sub-pixel edge.
+    const hidden = p >= 0.995 ? 'hidden' : ''
+    el.querySelectorAll<HTMLElement>('[data-layer]:not([data-layer="whiteout"])').forEach((n) => (n.style.visibility = hidden))
   })
 
   return (
@@ -115,9 +118,9 @@ export function HomeHero() {
         <div data-layer="whiteout" className="pointer-events-none absolute inset-0 z-40 bg-white opacity-0" />
 
         {/* Scroll cue */}
-        <div data-layer="cue" className="absolute bottom-6 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs tracking-[0.3em] text-ink/60 motion-safe:flex">
+        <div data-layer="cue" className="absolute bottom-6 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-3 rounded-full bg-white/75 px-4 py-2 text-[11px] font-medium tracking-[0.3em] text-ink/70 shadow-sm backdrop-blur motion-safe:flex">
           SCROLL
-          <span className="h-10 w-px animate-pulse bg-ink/40" />
+          <span className="h-px w-8 animate-pulse bg-ink/40" />
         </div>
       </div>
     </section>

@@ -62,32 +62,32 @@ export const assets = {
   /* ---------------------- Home hero (layered parallax) ---------------------- */
   heroSky: {
     src: '/images/hero/hero-sky.jpg',
-    width: 2560,
-    height: 1600,
+    width: 2304,
+    height: 1536,
     alt: '',
     prompt: `Wide panoramic sky at golden hour over a calm South Indian coastal city (Chennai), soft peach and gold light fading to deep blue at the top, a faint low skyline silhouette along the very bottom edge, lots of empty sky for headline text, 16:10. ${STYLE}`,
   },
   heroHouse: {
-    src: '/images/hero/hero-house.png',
-    width: 2000,
-    height: 1200,
+    src: '/images/hero/hero-house.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Modern Chennai home managed by Konnect Realty',
     transparent: true,
     prompt: `A contemporary two-storey Chennai villa with white walls, warm teak wood accents, flat roof, large glass windows glowing warmly, a coconut palm and tropical garden, front three-quarter view, isolated cut-out on a fully TRANSPARENT background (PNG, no ground plane, no shadow box), 5:3. ${STYLE}`,
   },
   heroCloudA: {
-    src: '/images/hero/cloud-a.png',
-    width: 1400,
-    height: 600,
+    src: '/images/hero/cloud-a.webp',
+    width: 1536,
+    height: 1024,
     alt: '',
     transparent: true,
     prompt:
       'A single soft, fluffy white cumulus cloud lit by warm golden-hour light, isolated on a fully TRANSPARENT background (PNG), wide 7:3, realistic, soft edges, no sky colour.',
   },
   heroCloudB: {
-    src: '/images/hero/cloud-b.png',
-    width: 1000,
-    height: 500,
+    src: '/images/hero/cloud-b.webp',
+    width: 1774,
+    height: 887,
     alt: '',
     transparent: true,
     prompt:
@@ -95,9 +95,9 @@ export const assets = {
   },
 
   heroFog: {
-    src: '/images/hero/fog.png',
-    width: 1600,
-    height: 1100,
+    src: '/images/hero/fog.webp',
+    width: 1536,
+    height: 1024,
     alt: '',
     transparent: true,
     prompt:
@@ -132,20 +132,6 @@ export const assets = {
     height: 1500,
     alt: 'Fenced and maintained plot near Chennai',
     prompt: `A neatly cleared and fenced vacant land plot on the outskirts of Chennai with coconut palms, red-earth soil, new boundary fence posts, early morning light, portrait 4:5. ${STYLE}`,
-  },
-  nriBand: {
-    src: '/images/home/nri-band.jpg',
-    width: 2560,
-    height: 1440,
-    alt: '',
-    prompt: `Aerial view of Chennai residential neighbourhood with tree-lined streets and apartment blocks at dusk, city lights beginning to glow, the Bay of Bengal faintly visible on the horizon, cinematic, 16:9, slightly dark for white text overlay. ${STYLE}`,
-  },
-  processImage: {
-    src: '/images/home/process.jpg',
-    width: 1600,
-    height: 2000,
-    alt: 'Konnect Realty team reviewing a property report',
-    prompt: `Two Indian real estate professionals reviewing a property report on a laptop at a sunlit office desk with architectural drawings, shallow depth of field, portrait 4:5. ${STYLE}`,
   },
   testimonialPhoto: {
     src: '/images/home/testimonial.jpg',
@@ -231,6 +217,56 @@ export const assets = {
   projMarieClaire: { src: '/images/projects/marie-claire.jpg', width: 1600, height: 1200, alt: 'Marie Claire Salon, Indira Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
   projFika: { src: '/images/projects/fika.jpg', width: 1600, height: 1200, alt: 'Fika café, Gandhi Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
   projBhavyam: { src: '/images/projects/bhavyam.jpg', width: 1600, height: 1200, alt: 'Bhavyam restaurant, Anna Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
+
+  /* ------------------- 3D isometric renders ------------------- */
+  // iso-house is from konnectrealty.com; the other four were regenerated in ChatGPT at
+  // ~1250px from the old site’s renders (same look, sharper, true transparency).
+  isoHouse: {
+    src: '/images/3d/iso-house.webp',
+    width: 1080,
+    height: 704,
+    alt: 'Isometric 3D model of a modern managed home',
+    transparent: true,
+    source: 'client',
+    prompt: 'From the current site (123456a.png).',
+  },
+  isoApartment: {
+    src: '/images/3d/iso-apartment.webp',
+    width: 1233,
+    height: 1182,
+    alt: 'Isometric 3D model of an apartment building',
+    transparent: true,
+    source: 'ai',
+    prompt: 'Regenerated in ChatGPT from the current site’s konnect-realty-3.png.',
+  },
+  isoInterior: {
+    src: '/images/3d/iso-interior.webp',
+    width: 1135,
+    height: 1244,
+    alt: 'Isometric 3D cut-away of a furnished living room',
+    transparent: true,
+    source: 'ai',
+    prompt: 'Regenerated in ChatGPT from the current site’s konnect-realty-1.png.',
+  },
+  isoNri: {
+    src: '/images/3d/iso-nri.webp',
+    width: 1217,
+    height: 1064,
+    alt: 'NRI owner checking his Chennai home on a tablet',
+    transparent: true,
+    source: 'ai',
+    prompt: 'Regenerated in ChatGPT from the current site’s replace_the_house_in-removebg-preview.png.',
+  },
+  isoVilla: {
+    src: '/images/3d/iso-villa.webp',
+    width: 1250,
+    height: 1035,
+    alt: 'Isometric 3D model of a villa with a garden',
+    transparent: true,
+    source: 'ai',
+    prompt:
+      'Regenerated in ChatGPT from the old site’s villa render. Hotspot positions in HomeShowcase.tsx are tied to this image: re-place them if it changes.',
+  },
 
   /* ------------------------------- Blog ------------------------------- */
   blogNri: {

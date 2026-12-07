@@ -3,8 +3,8 @@ import type { Faq } from '../../data/faqs'
 import { Plus } from './Icons'
 
 /** Accessible FAQ accordion; one item open at a time. */
-export function Accordion({ items, invert }: { items: Faq[]; invert?: boolean }) {
-  const [open, setOpen] = useState<number | null>(0)
+export function Accordion({ items, invert, start = 0 }: { items: Faq[]; invert?: boolean; /** Numbering offset, and closed by default when > 0. */ start?: number }) {
+  const [open, setOpen] = useState<number | null>(start ? null : 0)
   const id = useId()
   const line = invert ? 'border-white/15' : 'border-ink/15'
 
@@ -24,7 +24,7 @@ export function Accordion({ items, invert }: { items: Faq[]; invert?: boolean })
                 className="flex w-full items-start gap-6 py-6 text-left text-lg font-medium tracking-[-0.01em] sm:text-xl"
               >
                 <span className={`w-8 shrink-0 pt-1 text-sm ${invert ? 'text-white/40' : 'text-muted'}`}>
-                  {String(i + 1).padStart(2, '0')}
+                  {String(start + i + 1).padStart(2, '0')}
                 </span>
                 <span className="flex-1">{item.q}</span>
                 <Plus className={`mt-1 size-6 shrink-0 transition-transform duration-500 ${isOpen ? 'rotate-45' : ''}`} />

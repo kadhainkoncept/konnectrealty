@@ -22,10 +22,12 @@ type Props = {
 export function Img({ asset, className = '', style, priority, decorative, sizes, quiet }: Props) {
   const a = assets[asset]
   const [failed, setFailed] = useState(false)
+  // Placeholders need a positioning context, unless the caller already positions them.
+  const pos = /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'
 
   if (failed && quiet) {
     return (
-      <div aria-hidden style={style} className={`${className} relative`}>
+      <div aria-hidden style={style} className={`${className} ${pos}`}>
         <span className="absolute bottom-3 left-3 rounded bg-ink/60 px-2 py-1 font-mono text-[10px] text-white/80">
           {a.src.replace('/images/', '')} · {a.width}×{a.height}
         </span>
@@ -41,7 +43,7 @@ export function Img({ asset, className = '', style, priority, decorative, sizes,
         aria-label={decorative ? undefined : a.alt}
         aria-hidden={decorative || undefined}
         style={style}
-        className={`${className} relative flex items-center justify-center overflow-hidden ${
+        className={`${className} ${pos} flex items-center justify-center overflow-hidden ${
           transparent
             ? 'border-2 border-dashed border-ink/20 bg-white/30'
             : 'bg-[linear-gradient(135deg,#e9e1d5,#d8cab7_55%,#c4b29a)]'

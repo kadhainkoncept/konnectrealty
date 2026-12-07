@@ -4,6 +4,7 @@ import { PageHero } from '../components/sections/PageHero'
 import { StatsBand } from '../components/sections/StatsBand'
 import { ArrowRight } from '../components/ui/Icons'
 import { ParallaxImage } from '../components/ui/ParallaxImage'
+import { RenderCard } from '../components/ui/RenderCard'
 import { Reveal } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
 import { services } from '../data/services'
@@ -25,11 +26,16 @@ export default function ServicesPage() {
         <div className="container-x space-y-28">
           {services.map((s, i) => (
             <article key={s.path} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-              <Reveal className={`lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
-                <Link to={s.path} aria-label={s.name}>
-                  <ParallaxImage asset={s.image} speed={0.1} className="aspect-[3/2]" />
-                </Link>
-              </Reveal>
+              <div className={`relative lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
+                <Reveal variant="clip">
+                  <Link to={s.path} aria-label={s.name}>
+                    <ParallaxImage asset={s.image} speed={0.1} className="aspect-[3/2]" />
+                  </Link>
+                </Reveal>
+                <Reveal delay={250} className={`absolute -bottom-10 w-32 sm:w-44 lg:w-52 ${i % 2 ? '-left-2 lg:-left-10' : '-right-2 lg:-right-10'}`}>
+                  <RenderCard asset={s.render} />
+                </Reveal>
+              </div>
               <Reveal delay={100} className="lg:col-span-5">
                 <span className="text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                 <h2 className="mt-4 display-md">{s.name}</h2>
@@ -47,7 +53,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
-      <StatsBand tone="cream" />
+      <StatsBand variant="bento" />
       <ContactSection />
     </>
   )
