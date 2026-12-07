@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------
+   Design tokens. Change brand colours and fonts here only.
+   Palette taken from the current Konnect brand: warm charcoal,
+   cream, sand and peach, with deep navy as a secondary accent.
+   --------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+
+  --color-ink: #1c1915; /* primary dark: text, buttons, dark sections */
+  --color-ink-soft: #35302a;
+  --color-cream: #fff7ee; /* warm light background */
+  --color-mist: #f3efe9; /* soft grey-beige section background */
+  --color-sand: #ccb69d; /* accent */
+  --color-sand-dark: #8a7458;
+  --color-peach: #ffe4c4;
+  --color-navy: #061340;
+  --color-muted: #9b948b; /* second tone of two-tone headlines */
+  --color-line: #e5ded4;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+  ::selection {
+    @apply bg-sand/40;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sand-dark;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[100px];
+  }
+  /* Big display headings: tight tracking like the reference */
+  .display-xl {
+    @apply text-[clamp(3rem,8.5vw,8rem)] leading-[0.95] font-bold tracking-[-0.02em];
+  }
+  .display-lg {
+    @apply text-[clamp(2.25rem,4.6vw,4.1rem)] leading-[1.02] font-medium tracking-[-0.04em];
+  }
+  .display-md {
+    @apply text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.15] font-medium tracking-[-0.02em];
+  }
+  .label {
+    @apply text-base font-semibold;
+  }
+}
+
+/* Scroll reveal (components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 1s var(--ease-out-soft),
+    transform 1s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
