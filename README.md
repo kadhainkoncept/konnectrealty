@@ -11,6 +11,7 @@ npm run dev       # http://localhost:5173
 npm run build     # type-check + production build into dist/
 npm run lint
 npm run assets    # regenerate ASSETS.md (image shot list) from the manifest
+python scripts/optimize_images.py   # after adding/replacing an image: makes the -480/-800/-1200 copies
 ```
 
 ## Folder structure
@@ -67,17 +68,24 @@ npm run assets    # regenerate ASSETS.md (image shot list) from the manifest
 Every image is listed in `ASSETS.md` with its exact path, size and ChatGPT prompt.
 Save a file at that path and it appears; until then, a labelled placeholder shows where it goes.
 
+Each image also needs its resized copies (`name-480.webp`, `name-800.webp`, `name-1200.webp`). Run `python scripts/optimize_images.py` (needs Pillow) after adding or replacing one; `<Img>` offers them to browsers through `srcset`, so phones download the small ones.
+
+Current sources:
+
+- **Blog covers, favicon**: taken from konnectrealty.com.
+- **Logo**: set in type (`components/layout/Logo.tsx`), no image file.
+- **Share image** (`brand/og-image.jpg`): composed from the hero sky and house.
+- **Everything else** (home, services, about, contact, CTA, projects): generated in ChatGPT.
+
 ## Before launch
 
-- [ ] Add all images from `ASSETS.md` (logo, project photos and team photo should be real).
+- [ ] **Project images are AI illustrations**, not photos of Seela Mart, Marie Claire, Fika or Bhavyam. Replace them with real photos when you have them (same paths in `public/images/projects/`).
 - [ ] **Contact form**: no backend yet. It opens the visitor's email app. Connect Formspree, Web3Forms or a serverless function in `components/sections/ContactSection.tsx`.
 - [ ] **Blog**: cards link to posts on the current WordPress site. Migrate the posts, or move WordPress to a subdomain (e.g. `blog.konnectrealty.com`) and update `data/content.ts`.
-- [ ] **Projects**: the live site has no write-up for Fika and Bhavyam (template text only). Add these in `data/content.ts`.
-- [ ] **Privacy policy**: replace the condensed version in `pages/PrivacyPage.tsx` with the full text.
+- [ ] **Projects**: the live site has no write-up for Fika and Bhavyam. Short draft summaries were added in `data/content.ts`. Confirm them with the team and add the full stories.
 - [ ] **Hosting**: configure an SPA fallback so every URL serves `index.html` (Netlify `_redirects`, Vercel `rewrites`, or Apache/Nginx rule).
 - [ ] Marked drafts: homepage FAQ #2 (the live site repeats FAQ #1's answer) and the Plot & Farm intro (the live site repeats the Real Estate intro) were rewritten. Review them.
 - [ ] New short lines added with the section redesign (not on the live site). Review them:
   - About values intro ("Five principles behind…"), in `sections/AboutSections.tsx`.
   - Stats bento heading "Konnect in numbers." and "Fifteen years of looking after homes…", in `sections/StatsBand.tsx`.
   - Contact form panel line ("Share a few details…"), in `sections/ContactSection.tsx`.
-  - FAQ help card "Still have questions?", in `sections/FaqSection.tsx`.

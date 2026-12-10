@@ -91,7 +91,7 @@ export const projects: Project[] = [
     location: 'Gandhi Nagar',
     category: 'Hospitality',
     image: 'projFika',
-    summary: '', // TODO: add the Fika write-up (the live page only has template text)
+    summary: 'A Gandhi Nagar space leased to Fika, a café bringing a relaxed coffee-house culture to the neighbourhood. We matched the property with a hospitality tenant suited to its street-front footfall.', // draft: confirm details with the team
     story: [],
   },
   {
@@ -99,24 +99,24 @@ export const projects: Project[] = [
     location: 'Anna Nagar',
     category: 'Hospitality',
     image: 'projBhavyam',
-    summary: '', // TODO: add the Bhavyam write-up (the live page only has template text)
+    summary: 'An Anna Nagar property leased to Bhavyam, a South Indian restaurant serving traditional meals. We found a hospitality tenant that fits the area’s busy dining scene.', // draft: confirm details with the team
     story: [],
   },
 ]
 
 export type Post = { title: string; date: string; href: string; image: AssetKey; excerpt?: string }
 
-/** Blog posts still live on the WordPress site. TODO: migrate posts or move WordPress to a subdomain before launch. */
+/** Blog posts live on the WordPress site; the cards link there. */
 const wp = 'https://konnectrealty.com'
 export const posts: Post[] = [
-  { title: 'Furnished vs Unfurnished Apartments in Chennai: Which Is Better for NRI Landlords?', date: '2026-12-06', href: `${wp}/2026/12/06/furnished-vs-unfurnished-apartments-in-chennai-which-is-better-for-nri-landlords/`, image: 'blogNri' },
-  { title: 'Tenant Screening in Chennai: A Landlord’s Guide', date: '2026-11-26', href: `${wp}/2026/11/26/tenant-screening-in-chennai-a-landlords-guide/`, image: 'blogGuide' },
-  { title: 'What Happens When Tenants Leave? A Landlord’s Guide', date: '2026-11-16', href: `${wp}/2026/11/16/what-happens-when-tenants-leave-a-landlords-guide/`, image: 'blogMaintenance' },
-  { title: 'Chennai Property Tax Reassessment: A Practical Guide for Property Owners', date: '2026-11-13', href: `${wp}/2026/11/13/chennai-property-tax-reassessment-a-practical-guide-for-property-owners/`, image: 'blogMarket' },
-  { title: 'Why NRI Homeowners Need Professional Residential Property Management in Chennai', date: '2026-10-28', href: `${wp}/2026/10/28/why-nri-homeowners-need-professional-residential-property-management-in-chennai/`, image: 'blogNri' },
-  { title: 'What Does a Property Management Company Do? A Complete Guide for Property Owners', date: '2026-10-23', href: `${wp}/2026/10/23/what-does-a-property-management-company-do-a-complete-guide-for-property-owners/`, image: 'blogGuide' },
-  { title: 'The Cost of Rental Vacancy in Chennai', date: '2026-10-22', href: `${wp}/2026/10/22/the-cost-of-rental-vacancy-in-chennai/`, image: 'blogMarket' },
-  { title: 'How to Compare Property Management Charges in Chennai: Fees, Services and Questions to Ask', date: '2026-10-17', href: `${wp}/2026/10/17/how-to-compare-property-management-charges-in-chennai-fees-services-and-questions-to-ask/`, image: 'blogGuide' },
-  { title: 'Vacant Property Management in Chennai: How to Protect an Empty Home', date: '2026-10-08', href: `${wp}/2026/10/08/vacant-property-management-in-chennai-how-to-protect-an-empty-home/`, image: 'blogMaintenance' },
-  { title: 'What Happens When a Tenant Vacates? A Property Owner’s Guide', date: '2026-08-18', href: `${wp}/2026/08/18/what-happens-when-a-tenant-vacates-a-property-owners-guide/`, image: 'blogNri' },
+  { title: 'Furnished vs Unfurnished Apartments in Chennai: Which Is Better for NRI Landlords?', date: '2026-12-06', href: `${wp}/2026/12/06/furnished-vs-unfurnished-apartments-in-chennai-which-is-better-for-nri-landlords/`, image: 'blogFurnished' },
+  { title: 'Tenant Screening in Chennai: A Landlord’s Guide', date: '2026-11-26', href: `${wp}/2026/11/26/tenant-screening-in-chennai-a-landlords-guide/`, image: 'blogTenantScreening' },
+  { title: 'What Happens When Tenants Leave? A Landlord’s Guide', date: '2026-11-16', href: `${wp}/2026/11/16/what-happens-when-tenants-leave-a-landlords-guide/`, image: 'blogTenantsLeave' },
+  { title: 'Chennai Property Tax Reassessment: A Practical Guide for Property Owners', date: '2026-11-13', href: `${wp}/2026/11/13/chennai-property-tax-reassessment-a-practical-guide-for-property-owners/`, image: 'blogPropertyTax' },
+  { title: 'Why NRI Homeowners Need Professional Residential Property Management in Chennai', date: '2026-10-28', href: `${wp}/2026/10/28/why-nri-homeowners-need-professional-residential-property-management-in-chennai/`, image: 'blogNriHomeowners' },
+  { title: 'What Does a Property Management Company Do? A Complete Guide for Property Owners', date: '2026-10-23', href: `${wp}/2026/10/23/what-does-a-property-management-company-do-a-complete-guide-for-property-owners/`, image: 'blogPmGuide' },
+  { title: 'The Cost of Rental Vacancy in Chennai', date: '2026-10-22', href: `${wp}/2026/10/22/the-cost-of-rental-vacancy-in-chennai/`, image: 'blogVacancy' },
+  { title: 'How to Compare Property Management Charges in Chennai: Fees, Services and Questions to Ask', date: '2026-10-17', href: `${wp}/2026/10/17/how-to-compare-property-management-charges-in-chennai-fees-services-and-questions-to-ask/`, image: 'blogPmCharges' },
+  { title: 'Vacant Property Management in Chennai: How to Protect an Empty Home', date: '2026-10-08', href: `${wp}/2026/10/08/vacant-property-management-in-chennai-how-to-protect-an-empty-home/`, image: 'blogVacantProperty' },
+  { title: 'What Happens When a Tenant Vacates? A Property Owner’s Guide', date: '2026-08-18', href: `${wp}/2026/08/18/what-happens-when-a-tenant-vacates-a-property-owners-guide/`, image: 'blogTenantVacates' },
 ]

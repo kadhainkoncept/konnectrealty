@@ -1,6 +1,7 @@
 import { ContactSection } from '../components/sections/ContactSection'
 import { PageHero } from '../components/sections/PageHero'
 import { Seo } from '../components/ui/Seo'
+import { site } from '../data/site'
 
 export default function ContactPage() {
   return (
@@ -11,7 +12,19 @@ export default function ContactPage() {
       />
       <PageHero variant="center" label="Contact" strong="Let’s Talk." soft="Konnect with an expert." image="contactOffice" />
       <ContactSection heading={false} />
-      {/* TODO: optional Google Maps embed of the Adyar office */}
+      <section className="bg-white pb-28">
+        <div className="container-x">
+          <div className="overflow-hidden rounded-[2rem] border border-ink/10">
+            <iframe
+              title="Map of the Konnect Realty office in Adyar, Chennai"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(site.address.lines.join(', '))}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-[420px] w-full grayscale-[35%]"
+            />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

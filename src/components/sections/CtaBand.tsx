@@ -75,7 +75,7 @@ export function CtaBand({
     <section className="relative isolate flex min-h-[90svh] items-center overflow-hidden bg-ink text-white">
       <ParallaxImage asset={image} speed={0.2} decorative className="absolute inset-0 -z-10" />
       <div className="absolute inset-0 -z-10 bg-ink/60" />
-      <div className="container-x py-28 text-center">
+      <div className="container-x py-20 sm:py-28 text-center">
         <Reveal>
           <h2 className="display-lg mx-auto max-w-5xl">
             {strong} {soft && <span className="text-white/60">{soft}</span>}

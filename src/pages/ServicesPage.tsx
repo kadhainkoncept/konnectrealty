@@ -22,17 +22,17 @@ export default function ServicesPage() {
         soft="Under one roof."
         lead="From tenants and rent to interiors, transactions and land care, our in-house teams support you at every stage of property ownership."
       />
-      <section className="bg-white pt-24 pb-32">
-        <div className="container-x space-y-28">
+      <section className="bg-white pt-24 pb-20 sm:pb-32">
+        <div className="container-x space-y-20 sm:space-y-28">
           {services.map((s, i) => (
-            <article key={s.path} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-              <div className={`relative lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
+            <article key={s.path} className="grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className={`relative lg:col-span-7 ${i % 2 ? 'md:order-2' : ''}`}>
                 <Reveal variant="clip">
                   <Link to={s.path} aria-label={s.name}>
-                    <ParallaxImage asset={s.image} speed={0.1} className="aspect-[3/2]" />
+                    <ParallaxImage asset={s.image} sizes="(min-width: 768px) 55vw, 100vw" speed={0.1} className="aspect-[3/2]" />
                   </Link>
                 </Reveal>
-                <Reveal delay={250} className={`absolute -bottom-10 w-32 sm:w-44 lg:w-52 ${i % 2 ? '-left-2 lg:-left-10' : '-right-2 lg:-right-10'}`}>
+                <Reveal delay={250} className={`absolute -bottom-10 w-32 sm:w-44 md:w-32 lg:w-52 ${i % 2 ? '-left-2 lg:-left-10' : '-right-2 lg:-right-10'}`}>
                   <RenderCard asset={s.render} />
                 </Reveal>
               </div>

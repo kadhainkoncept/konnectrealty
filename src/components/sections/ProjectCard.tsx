@@ -15,7 +15,7 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
       className="sticky overflow-hidden rounded-[2rem] bg-ink text-white shadow-[0_-20px_50px_rgba(28,25,21,0.18)]"
       style={{ top: `calc(6.5rem + ${index * 1.25}rem)`, height: `min(640px, calc(100svh - 8rem - ${index * 1.25}rem))` }}
     >
-      <Img asset={p.image} className="absolute inset-0 size-full object-cover" />
+      <Img asset={p.image} sizes="(min-width: 1280px) 1200px, 100vw" className="absolute inset-0 size-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5" />
       <div className="relative flex h-full flex-col justify-between p-7 sm:p-12">
         <div className="flex items-start justify-between gap-4">

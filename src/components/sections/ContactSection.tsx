@@ -68,7 +68,7 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
 
   // Layout after the 21st.dev "contact cards" pattern: centred heading, a row of info cards, then the form.
   return (
-    <section id="evaluation" className="scroll-mt-20 bg-cream py-28 sm:py-36">
+    <section id="evaluation" className="scroll-mt-20 bg-cream py-20 sm:py-36">
       <div className="container-x">
         <div className={heading ? 'text-center' : 'sr-only'}>
           <Reveal className="label text-sand-dark">Let’s Talk</Reveal>
@@ -77,29 +77,31 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
           </Reveal>
         </div>
 
-        <ul className={`${heading ? "mt-16" : ""} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
+        <ul className={`${heading ? "mt-10 sm:mt-16" : ""} grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
           {cards.map(({ icon: Icon, title, body }, i) => (
-            <Reveal as="li" key={title} delay={i * 70} className="flex flex-col rounded-[1.5rem] bg-white p-7">
-              <span className="grid size-11 place-items-center rounded-full bg-peach text-sand-dark">
+            <Reveal as="li" key={title} delay={i * 70} className="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 sm:flex-col sm:gap-0 sm:p-7">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-peach text-sand-dark">
                 <Icon className="size-5" />
               </span>
-              <p className="mt-8 text-sm font-medium text-ink/50">{title}</p>
-              <div className="mt-2 text-lg leading-snug">{body}</div>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-ink/50 sm:mt-8">{title}</p>
+                <div className="mt-1 text-base leading-snug break-words sm:mt-2 sm:text-lg">{body}</div>
+              </div>
             </Reveal>
           ))}
         </ul>
 
         <Reveal delay={120} className="mt-4">
           <div className="grid overflow-hidden rounded-[2rem] bg-white lg:grid-cols-12">
-            <div className="relative flex flex-col justify-between gap-10 overflow-hidden bg-ink p-8 text-white sm:p-12 lg:col-span-5">
+            <div className="relative flex flex-col justify-between gap-10 overflow-hidden bg-ink p-6 text-white sm:p-12 lg:col-span-5">
               <div>
                 <p className="text-sm text-white/50">Fill The Form Below</p>
                 <h3 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-medium tracking-tight">For a Free Property Evaluation</h3>
                 <p className="mt-5 max-w-sm text-white/60">Share a few details about your property and our team will reach out to you.</p>
               </div>
-              <Img asset="isoNri" decorative className="animate-float mx-auto w-[78%] max-w-[340px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
+              <Img asset="isoNri" sizes="340px" decorative className="animate-float mx-auto hidden w-[78%] max-w-[340px] lg:block drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
             </div>
-            <div className="p-8 sm:p-12 lg:col-span-7">
+            <div className="p-6 sm:p-12 lg:col-span-7">
               {sent ? (
                 <p className="text-lg text-ink/70">
                   Thank you! Your email app should have opened with your details. If it didn’t, write to us at{' '}

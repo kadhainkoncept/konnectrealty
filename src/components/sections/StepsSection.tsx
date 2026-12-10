@@ -30,7 +30,7 @@ function StepsRail({ strong, soft, steps, cta, label = 'How it works:' }: Props)
     { start: 0.7, end: 0.55, full: true },
   )
   return (
-    <section className="bg-white py-28 sm:py-36">
+    <section className="bg-white py-20 sm:py-36">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
@@ -87,7 +87,7 @@ function StepsTimeline({ strong, soft, steps, cta, label = 'How it works' }: Pro
     { start: 0.8, end: 0.35 },
   )
   return (
-    <section className="bg-mist py-28 sm:py-36">
+    <section className="bg-mist py-20 sm:py-36">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal className="mx-auto inline-flex rounded-full bg-white px-4 py-1.5 text-sm font-medium text-sand-dark">{label}</Reveal>
@@ -95,7 +95,7 @@ function StepsTimeline({ strong, soft, steps, cta, label = 'How it works' }: Pro
             <TwoTone strong={strong} soft={soft} className="display-lg" />
           </Reveal>
         </div>
-        <ol ref={list} className="relative mt-20 grid gap-12 lg:grid-cols-4 lg:gap-8">
+        <ol ref={list} className="relative mt-12 sm:mt-20 grid gap-12 lg:grid-cols-4 lg:gap-8">
           {/* Track: horizontal through the node centres on lg, vertical on small screens */}
           <span aria-hidden className="absolute top-7 right-[12.5%] left-[12.5%] hidden h-px bg-ink/15 lg:block">
             <span data-fill-x className="block size-full origin-left bg-ink" style={{ transform: 'scaleX(0)' }} />

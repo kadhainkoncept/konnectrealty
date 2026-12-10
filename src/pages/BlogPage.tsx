@@ -30,22 +30,23 @@ export default function BlogPage() {
       <section className="bg-white pt-20 pb-16">
         <div className="container-x grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <a href={featured.href} target="_blank" rel="noreferrer" className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:aspect-[4/3] sm:p-10">
-              <Img asset={featured.image} decorative className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-[var(--ease-out-soft)] group-hover:scale-105" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-              <div className="relative">
+            <a href={featured.href} target="_blank" rel="noreferrer" className="group block">
+              <span className="block overflow-hidden rounded-[2rem]">
+                <Img asset={featured.image} sizes="(min-width: 1024px) 60vw, 100vw" decorative className="aspect-video w-full object-cover transition-transform duration-1000 ease-[var(--ease-out-soft)] group-hover:scale-105" />
+              </span>
+              <span className="mt-7 flex items-center gap-3">
                 <span className="rounded-full bg-peach px-3 py-1 text-xs font-medium text-sand-dark">Latest</span>
-                <h2 className="mt-5 max-w-xl text-[clamp(1.6rem,2.8vw,2.5rem)] leading-tight font-medium tracking-tight">{featured.title}</h2>
-                <time dateTime={featured.date} className="mt-4 block text-sm text-white/65">{fmt.format(new Date(featured.date))}</time>
-              </div>
+                <time dateTime={featured.date} className="text-sm text-ink/50">{fmt.format(new Date(featured.date))}</time>
+              </span>
+              <h2 className="mt-4 max-w-2xl text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight font-medium tracking-tight transition-colors group-hover:text-sand-dark">{featured.title}</h2>
             </a>
           </Reveal>
           <ul className="flex flex-col divide-y divide-ink/10 lg:col-span-5">
             {side.map((p, i) => (
               <Reveal as="li" key={p.href} delay={i * 80} className="first:pt-0">
                 <a href={p.href} target="_blank" rel="noreferrer" className="group flex items-center gap-5 py-6">
-                  <span className="block size-24 shrink-0 overflow-hidden rounded-2xl sm:size-28">
-                    <Img asset={p.image} decorative className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <span className="block aspect-video w-32 shrink-0 overflow-hidden rounded-xl sm:w-44">
+                    <Img asset={p.image} sizes="180px" decorative className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   </span>
                   <span className="min-w-0">
                     <time dateTime={p.date} className="text-sm text-ink/50">{fmt.format(new Date(p.date))}</time>
@@ -58,7 +59,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24">
+      <section className="bg-mist py-16 sm:py-24">
         <div className="container-x">
           <Reveal className="label">More articles</Reveal>
           <div className="mt-10 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">

@@ -37,7 +37,7 @@ export default function ServicePage() {
       </PageHero>
 
       {/* Overview: centred statement that lights up as it scrolls */}
-      <section className="bg-white py-28 text-center sm:py-36">
+      <section className="bg-white py-20 sm:py-28 text-center sm:py-36">
         <div className="container-x">
           <Reveal className="label text-sand-dark">Overview</Reveal>
           <ScrollWords segments={[{ text: service.intro[0] }]} className="display-md mx-auto mt-8 max-w-5xl" />
@@ -50,7 +50,7 @@ export default function ServicePage() {
       </section>
 
       {/* What we offer: spotlight cards */}
-      <section className="bg-ink py-28 text-white sm:py-36">
+      <section className="bg-ink py-20 sm:py-28 text-white sm:py-36">
         <div className="container-x">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
@@ -92,13 +92,13 @@ export default function ServicePage() {
       <FaqSection variant="columns" faqs={service.faqs} showAllLink={false} />
 
       {/* Closing SEO block + other services */}
-      <section className="bg-mist py-24 sm:py-32">
+      <section className="bg-mist py-16 sm:py-32">
         <div className="container-x">
           <Reveal className="mx-auto max-w-3xl text-center">
             <h2 className="display-md">{service.closing.title}</h2>
             <p className="mt-6 text-lg leading-relaxed text-ink/65">{service.closing.text}</p>
           </Reveal>
-          <Reveal className="label mt-24 text-center">Explore other services</Reveal>
+          <Reveal className="label mt-14 sm:mt-24 text-center">Explore other services</Reveal>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {others.map((s, i) => (
               <Reveal key={s.path} delay={i * 90}>
@@ -106,6 +106,7 @@ export default function ServicePage() {
                   <div className="grid aspect-[4/3] place-items-center rounded-[1.25rem] bg-[radial-gradient(circle_at_50%_42%,#fbefe1,#f4e0c8_60%,#e9cdab)]">
                     <Img
                       asset={s.render}
+                      sizes="(min-width: 768px) 22vw, 70vw"
                       decorative
                       className="max-h-[78%] w-[70%] object-contain drop-shadow-[0_20px_20px_rgba(110,80,40,0.25)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:scale-105"
                     />

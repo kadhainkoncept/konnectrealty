@@ -1,9 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { Faq } from '../../data/faqs'
-import { site } from '../../data/site'
 import { Accordion } from '../ui/Accordion'
 import { Button } from '../ui/Button'
-import { Phone } from '../ui/Icons'
 import { Reveal } from '../ui/Reveal'
 import { TwoTone } from '../ui/TwoTone'
 
@@ -26,20 +24,6 @@ function FaqSchema({ faqs }: { faqs: Faq[] }) {
   return <script type="application/ld+json">{JSON.stringify(schema)}</script>
 }
 
-function HelpCard() {
-  return (
-    <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-ink p-8 text-white sm:flex-row sm:items-center sm:p-10">
-      <div>
-        <p className="text-2xl font-medium tracking-tight">Still have questions?</p>
-        <a href={site.phones[0].href} className="mt-2 inline-flex items-center gap-2 text-white/65 hover:text-white">
-          <Phone className="size-4" /> {site.phones[0].label}
-        </a>
-      </div>
-      <Button to="/contact/" variant="light">Talk to Us</Button>
-    </div>
-  )
-}
-
 /** `schemaFaqs`: which FAQs go into the FAQPage JSON-LD (default: these). Pass false on all but one section per page. */
 export function FaqSection({
   faqs,
@@ -53,7 +37,7 @@ export function FaqSection({
     // 21st.dev "dual column FAQ" pattern
     const half = Math.ceil(faqs.length / 2)
     return (
-      <section className="bg-white py-28 sm:py-36">
+      <section className="bg-white py-20 sm:py-36">
         {schemaFaqs && <FaqSchema faqs={schemaFaqs} />}
         <div className="container-x">
           <Reveal className="mx-auto max-w-3xl text-center">
@@ -67,16 +51,13 @@ export function FaqSection({
               </Reveal>
             ))}
           </div>
-          <Reveal delay={150} className="mt-6">
-            <HelpCard />
-          </Reveal>
         </div>
       </section>
     )
   }
 
   return (
-    <section className="bg-white py-28 sm:py-36">
+    <section className="bg-white py-20 sm:py-36">
       {schemaFaqs && <FaqSchema faqs={schemaFaqs} />}
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -115,11 +96,11 @@ export function FaqTabs({ groups }: { groups: { label: string; faqs: Faq[] }[] }
   }
 
   return (
-    <section className="bg-white pt-20 pb-28 sm:pb-36">
+    <section className="bg-white pt-20 pb-20 sm:pb-36">
       <FaqSchema faqs={groups.flatMap((g) => g.faqs)} />
       <div className="container-x">
         <Reveal className="flex justify-center">
-          <div role="tablist" aria-label="FAQ topics" onKeyDown={onKey} className="inline-flex flex-wrap justify-center gap-1 rounded-full bg-mist p-1.5">
+          <div role="tablist" aria-label="FAQ topics" onKeyDown={onKey} className="grid w-full gap-1 rounded-[1.75rem] bg-mist p-1.5 sm:inline-flex sm:w-auto sm:flex-wrap sm:justify-center sm:rounded-full">
             {groups.map((g, i) => (
               <button
                 key={g.label}
@@ -154,9 +135,6 @@ export function FaqTabs({ groups }: { groups: { label: string; faqs: Faq[] }[] }
             <Accordion items={g.faqs} />
           </div>
         ))}
-        <div className="mx-auto mt-14 max-w-4xl">
-          <HelpCard />
-        </div>
       </div>
     </section>
   )

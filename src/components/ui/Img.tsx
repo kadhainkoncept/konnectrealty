@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { assets, type AssetKey } from '../../data/assets'
+import { srcSet } from './imageUrl'
 
 type Props = {
   asset: AssetKey
@@ -9,6 +10,7 @@ type Props = {
   priority?: boolean
   /** Use when the image is decorative (overrides manifest alt). */
   decorative?: boolean
+  /** How wide the image shows (CSS sizes), so the browser picks a small enough copy. Default 100vw. */
   sizes?: string
   /** Placeholder shows only a small corner tag over a transparent box (for layered scenes). */
   quiet?: boolean
@@ -16,7 +18,7 @@ type Props = {
 
 /**
  * Renders an image from the asset manifest. If the file isn't in /public yet
- * (or fails to load), shows a labelled placeholder with the expected filename
+ * (or fails to load), shows a soft placeholder (labelled with the expected filename in dev only)
  * and size, so it's obvious which ChatGPT image goes where.
  */
 export function Img({ asset, className = '', style, priority, decorative, sizes, quiet }: Props) {
@@ -28,9 +30,9 @@ export function Img({ asset, className = '', style, priority, decorative, sizes,
   if (failed && quiet) {
     return (
       <div aria-hidden style={style} className={`${className} ${pos}`}>
-        <span className="absolute bottom-3 left-3 rounded bg-ink/60 px-2 py-1 font-mono text-[10px] text-white/80">
+        {import.meta.env.DEV && <span className="absolute bottom-3 left-3 rounded bg-ink/60 px-2 py-1 font-mono text-[10px] text-white/80">
           {a.src.replace('/images/', '')} · {a.width}×{a.height}
-        </span>
+        </span>}
       </div>
     )
   }
@@ -49,14 +51,14 @@ export function Img({ asset, className = '', style, priority, decorative, sizes,
             : 'bg-[linear-gradient(135deg,#e9e1d5,#d8cab7_55%,#c4b29a)]'
         }`}
       >
-        <span className="pointer-events-none m-3 max-w-[90%] rounded-md bg-ink/75 px-3 py-2 text-center font-mono text-[11px] leading-snug text-white/90 backdrop-blur-sm">
+        {import.meta.env.DEV && <span className="pointer-events-none m-3 max-w-[90%] rounded-md bg-ink/75 px-3 py-2 text-center font-mono text-[11px] leading-snug text-white/90 backdrop-blur-sm">
           {a.src.replace('/images/', '')}
           <br />
           <span className="text-white/60">
             {a.width}×{a.height}
             {transparent ? ' · transparent PNG' : ''}
           </span>
-        </span>
+        </span>}
       </div>
     )
   }
@@ -64,13 +66,14 @@ export function Img({ asset, className = '', style, priority, decorative, sizes,
   return (
     <img
       src={a.src}
+      srcSet={srcSet(asset)}
+      sizes={sizes ?? '100vw'}
       width={a.width}
       height={a.height}
       alt={decorative ? '' : a.alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={priority ? 'high' : undefined}
-      sizes={sizes}
       onError={() => setFailed(true)}
       className={className}
       style={style}

@@ -91,7 +91,7 @@ export function Footer() {
         {/* Giant wordmark */}
         <p
           aria-hidden
-          className="mt-24 text-[clamp(3.6rem,17vw,15.5rem)] leading-[0.8] font-bold tracking-[-0.03em] select-none"
+          className="mt-14 sm:mt-24 text-[clamp(3.6rem,17vw,15.5rem)] leading-[0.8] font-bold tracking-[-0.03em] select-none"
         >
           KONNECT
         </p>

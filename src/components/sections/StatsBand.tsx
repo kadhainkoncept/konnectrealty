@@ -18,7 +18,7 @@ export function StatsBand({ tone = 'light', variant = 'band' }: Props) {
   if (variant === 'bento') {
     const [years, aum, families, relations] = stats
     return (
-      <section className={`${bg} py-24 sm:py-32`}>
+      <section className={`${bg} py-16 sm:py-32`}>
         <div className="container-x">
           <Reveal className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <TwoTone strong="Konnect" soft="in numbers." className="display-lg" />
@@ -30,6 +30,7 @@ export function StatsBand({ tone = 'light', variant = 'band' }: Props) {
               <span className="w-fit rounded-full border border-white/20 px-4 py-1.5 text-sm text-white/70">{aum.label}</span>
               <Img
                 asset="isoHouse"
+                sizes="360px"
                 decorative
                 className="animate-float pointer-events-none absolute -right-6 bottom-24 w-[58%] max-w-[360px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.5)] sm:bottom-16"
               />

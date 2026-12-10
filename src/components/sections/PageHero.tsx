@@ -33,21 +33,21 @@ export function PageHero({ label, strong, soft, lead, image, children, variant =
   if (variant === 'split')
     return (
       <section className="bg-white pt-36 sm:pt-44">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="container-x grid items-center gap-12 md:grid-cols-12 md:gap-8 lg:gap-12">
+          <div className="md:col-span-7">
             <Reveal className="label text-sand-dark">{label}</Reveal>
             <Reveal delay={80} as="h1" className={`mt-6 ${titleCls}`}>{title}</Reveal>
             {lead && <Reveal delay={160} as="p" className="mt-8 max-w-xl text-xl leading-relaxed text-ink/70">{lead}</Reveal>}
             {children && <Reveal delay={220} className="mt-10">{children}</Reveal>}
           </div>
           {render && (
-            <Reveal delay={200} className="mx-auto w-full max-w-[460px] lg:col-span-5">
+            <Reveal delay={200} className="mx-auto w-full max-w-[340px] md:col-span-5 md:max-w-[460px]">
               <RenderCard asset={render} />
             </Reveal>
           )}
         </div>
         {image && (
-          <Reveal variant="clip" className="container-x mt-20">
+          <Reveal variant="clip" className="container-x mt-12 sm:mt-20">
             <ParallaxImage asset={image} priority speed={0.16} className="aspect-[16/10] w-full rounded-[2rem] sm:aspect-[21/9]" />
           </Reveal>
         )}
@@ -90,7 +90,7 @@ export function PageHero({ label, strong, soft, lead, image, children, variant =
         )}
       </div>
       {image && (
-        <Reveal className="container-x mt-20">
+        <Reveal className="container-x mt-12 sm:mt-20">
           <ParallaxImage asset={image} priority speed={0.16} className="aspect-[16/10] w-full sm:aspect-[21/9]" />
         </Reveal>
       )}

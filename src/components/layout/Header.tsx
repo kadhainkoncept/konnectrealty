@@ -77,7 +77,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact/"
-            className="hidden rounded-full bg-ink px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-ink-soft sm:inline-flex"
           >
             Let’s Konnect
           </Link>

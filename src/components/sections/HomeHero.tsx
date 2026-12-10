@@ -1,8 +1,8 @@
-import { assets } from '../../data/assets'
 import { site } from '../../data/site'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
 import { Button } from '../ui/Button'
 import { Img } from '../ui/Img'
+import { imageAt } from '../ui/imageUrl'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 /** Maps progress p within [a, b] to 0..1. */
@@ -48,7 +48,7 @@ export function HomeHero() {
   })
 
   return (
-    <section ref={ref} aria-label="Konnect Realty" className="relative h-svh motion-safe:h-[340vh] lg:motion-safe:h-[420vh]">
+    <section ref={ref} aria-label="Konnect Realty" className="relative h-svh motion-safe:h-[260vh] sm:motion-safe:h-[340vh] lg:motion-safe:h-[420vh]">
       <div className="sticky top-0 h-svh overflow-hidden bg-[linear-gradient(180deg,#b9cfe0_0%,#e6d9cb_58%,#f6d9bd_100%)]">
         {/* 1 · Sky */}
         <div data-layer="sky" className="absolute inset-0 will-change-transform">
@@ -57,10 +57,10 @@ export function HomeHero() {
 
         {/* 2 · Clouds (behind the house) */}
         <div data-layer="cloudA" className="absolute top-[18%] -left-[8%] w-[48vw] max-w-[760px] will-change-transform">
-          <Img asset="heroCloudA" decorative quiet priority className="aspect-[7/3] w-full object-contain" />
+          <Img asset="heroCloudA" sizes="48vw" decorative quiet priority className="aspect-[7/3] w-full object-contain" />
         </div>
         <div data-layer="cloudB" className="absolute top-[12%] -right-[6%] w-[38vw] max-w-[600px] will-change-transform">
-          <Img asset="heroCloudB" decorative quiet priority className="aspect-[2/1] w-full object-contain" />
+          <Img asset="heroCloudB" sizes="38vw" decorative quiet priority className="aspect-[2/1] w-full object-contain" />
         </div>
 
         {/* 3 · Headline */}
@@ -90,7 +90,7 @@ export function HomeHero() {
           className="absolute bottom-0 left-1/2 z-10 w-[min(92vw,1150px)] will-change-transform"
           style={{ transform: 'translate3d(-50%, 38%, 0)' }}
         >
-          <Img asset="heroHouse" priority quiet className="aspect-[5/3] w-full object-contain object-bottom" />
+          <Img asset="heroHouse" sizes="(min-width: 1250px) 1150px, 92vw" priority quiet className="aspect-[5/3] w-full object-contain object-bottom" />
         </div>
 
         {/* 5 · Wordmark with the house photo clipped inside the letters */}
@@ -100,9 +100,9 @@ export function HomeHero() {
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center opacity-0 will-change-transform"
         >
           <span
-            className="bg-cover bg-center bg-clip-text text-[clamp(4.5rem,17vw,17rem)] leading-[0.85] font-bold tracking-[-0.03em] text-transparent"
+            className="bg-cover bg-center bg-clip-text text-[clamp(3.4rem,15vw,17rem)] leading-[0.85] font-bold tracking-[-0.03em] text-transparent"
             style={{
-              backgroundImage: `url(${assets.svcPropertyManagement.src}), url(${assets.heroHouse.src}), linear-gradient(160deg, #35302a, #8a7458 55%, #ccb69d)`,
+              backgroundImage: `url(${imageAt('svcPropertyManagement', 800)}), url(${imageAt('heroHouse', 800)}), linear-gradient(160deg, #35302a, #8a7458 55%, #ccb69d)`,
             }}
           >
             KONNECT

@@ -45,7 +45,7 @@ export function ServicesList({ showHeading = true }: { showHeading?: boolean }) 
   }
 
   return (
-    <section ref={section} className="relative overflow-hidden bg-ink py-28 text-white sm:py-36">
+    <section ref={section} className="relative overflow-hidden bg-ink py-20 sm:py-28 text-white sm:py-36">
       {showHeading && (
         <div className="container-x mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
@@ -83,7 +83,7 @@ export function ServicesList({ showHeading = true }: { showHeading?: boolean }) 
                 <div className="flex items-center justify-between lg:col-span-1">
                   <span className="grid size-11 place-items-center rounded-full border border-white/60 text-sm">{i + 1}</span>
                   <span className="grid size-24 place-items-center rounded-2xl bg-[#f4e0c8] p-2 lg:hidden">
-                    <Img asset={s.render} decorative className="max-h-full object-contain" />
+                    <Img asset={s.render} sizes="96px" decorative className="max-h-full object-contain" />
                   </span>
                 </div>
                 <div className="lg:col-span-4">
@@ -111,6 +111,7 @@ export function ServicesList({ showHeading = true }: { showHeading?: boolean }) 
             <Img
               key={s.path}
               asset={s.render}
+              sizes="320px"
               decorative
               className={`absolute inset-0 size-full object-contain p-7 transition-opacity duration-300 ${active === i ? 'opacity-100' : 'opacity-0'}`}
             />

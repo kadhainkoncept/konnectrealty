@@ -22,6 +22,7 @@ export function RenderCard({ asset, label, className = '' }: Props) {
       <TiltLayer depth={50} className="absolute inset-0 grid place-items-center">
         <Img
           asset={asset}
+          sizes="(min-width: 1024px) 30vw, 70vw"
           className={
             cutout
               ? 'animate-float max-h-[80%] w-[80%] max-w-[380px] object-contain drop-shadow-[0_28px_26px_rgba(110,80,40,0.28)]'

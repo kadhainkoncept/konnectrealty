@@ -6,7 +6,7 @@ import { PostCard } from './PostCard'
 
 export function BlogSection({ posts = allPosts.slice(0, 3) }: { posts?: Post[] }) {
   return (
-    <section className="bg-mist py-28 sm:py-36">
+    <section className="bg-mist py-20 sm:py-36">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>

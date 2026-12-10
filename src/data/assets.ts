@@ -22,25 +22,6 @@ const STYLE =
 
 export const assets = {
   /* ------------------------------ Brand ------------------------------ */
-  logoLight: {
-    src: '/images/brand/konnect-logo-white.png',
-    width: 360,
-    height: 96,
-    alt: 'Konnect Realty',
-    transparent: true,
-    source: 'client',
-    prompt: 'Your existing white logo (Konnect-Logo-W.png on the current site). Used in the footer; the text wordmark shows until it exists.',
-  },
-  logoDark: {
-    src: '/images/brand/konnect-logo-dark.png',
-    width: 360,
-    height: 96,
-    alt: 'Konnect Realty',
-    transparent: true,
-    source: 'client',
-    prompt: 'Dark version of your logo for the header. The text wordmark shows until it exists.',
-  },
-
   favicon: {
     src: '/images/brand/favicon.png',
     width: 512,
@@ -62,8 +43,8 @@ export const assets = {
   /* ---------------------- Home hero (layered parallax) ---------------------- */
   heroSky: {
     src: '/images/hero/hero-sky.jpg',
-    width: 2304,
-    height: 1536,
+    width: 1600,
+    height: 1067,
     alt: '',
     prompt: `Wide panoramic sky at golden hour over a calm South Indian coastal city (Chennai), soft peach and gold light fading to deep blue at the top, a faint low skyline silhouette along the very bottom edge, lots of empty sky for headline text, 16:10. ${STYLE}`,
   },
@@ -86,8 +67,8 @@ export const assets = {
   },
   heroCloudB: {
     src: '/images/hero/cloud-b.webp',
-    width: 1774,
-    height: 887,
+    width: 1600,
+    height: 800,
     alt: '',
     transparent: true,
     prompt:
@@ -106,117 +87,117 @@ export const assets = {
 
   /* ------------------------------- Home ------------------------------- */
   introOwners: {
-    src: '/images/home/intro-owners.jpg',
-    width: 1200,
-    height: 1500,
+    src: '/images/home/intro-owners.webp',
+    width: 1024,
+    height: 1280,
     alt: 'Property owner receiving keys from a Konnect Realty manager',
     prompt: `Indian property manager in smart-casual attire handing apartment keys to a smiling Indian couple at the doorway of a bright modern Chennai apartment, candid moment, portrait 4:5. ${STYLE}`,
   },
   introInspection: {
-    src: '/images/home/intro-inspection.jpg',
-    width: 1200,
-    height: 1500,
+    src: '/images/home/intro-inspection.webp',
+    width: 1024,
+    height: 1280,
     alt: 'Property inspection in progress',
     prompt: `Indian property inspector with a tablet checking a freshly painted living room in a Chennai apartment, daylight from balcony, portrait 4:5. ${STYLE}`,
   },
   introInterior: {
-    src: '/images/home/intro-interior.jpg',
-    width: 1200,
-    height: 1500,
+    src: '/images/home/intro-interior.webp',
+    width: 1024,
+    height: 1280,
     alt: 'Furnished living room by Konnect Interiors',
     prompt: `Elegant contemporary Indian living room, warm wood, beige linen sofa, brass accents, indoor plants, soft afternoon light, portrait 4:5. ${STYLE}`,
   },
   introPlot: {
-    src: '/images/home/intro-plot.jpg',
-    width: 1200,
-    height: 1500,
+    src: '/images/home/intro-plot.webp',
+    width: 1024,
+    height: 1280,
     alt: 'Fenced and maintained plot near Chennai',
     prompt: `A neatly cleared and fenced vacant land plot on the outskirts of Chennai with coconut palms, red-earth soil, new boundary fence posts, early morning light, portrait 4:5. ${STYLE}`,
   },
   testimonialPhoto: {
-    src: '/images/home/testimonial.jpg',
-    width: 1600,
-    height: 1500,
+    src: '/images/home/testimonial.webp',
+    width: 1254,
+    height: 1176,
     alt: 'Happy homeowners with their Konnect property manager',
     prompt: `Smiling Indian couple in their 50s on a video call on a tablet in a bright living room, looking relaxed, warm natural light, candid lifestyle photo, 16:15. ${STYLE}`,
   },
   closingBg: {
-    src: '/images/cta/closing-bg.jpg',
-    width: 2560,
-    height: 1440,
+    src: '/images/cta/closing-bg.webp',
+    width: 1536,
+    height: 864,
     alt: '',
     prompt: `Happy multigenerational Indian family relaxing together on a sofa in a warm, modern Chennai living room at golden hour, laughing, candid, wide 16:9, composition with calm space in the centre for white text overlay. ${STYLE}`,
   },
 
   /* ----------------------------- Services ----------------------------- */
   svcPropertyManagement: {
-    src: '/images/services/property-management.jpg',
-    width: 2400,
-    height: 1600,
+    src: '/images/services/property-management.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Well-maintained rental apartment building in Chennai',
     prompt: `Modern mid-rise residential apartment building in Chennai with balconies and greenery, clean facade, bright sunny day, eye-level view, 3:2. ${STYLE}`,
   },
   svcRealEstate: {
-    src: '/images/services/real-estate.jpg',
-    width: 2400,
-    height: 1600,
+    src: '/images/services/real-estate.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Buyers viewing a home with a Konnect Realty advisor',
     prompt: `Indian real estate advisor showing a spacious modern apartment to a young Indian family, large windows with city view, natural light, 3:2. ${STYLE}`,
   },
   svcInteriors: {
-    src: '/images/services/interiors.jpg',
-    width: 2400,
-    height: 1600,
+    src: '/images/services/interiors.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Modular kitchen and dining interior',
     prompt: `Premium Indian modular kitchen with matte sage cabinets, quartz counter, wooden dining table, pendant lights, warm evening light, 3:2. ${STYLE}`,
   },
   svcPlotFarm: {
-    src: '/images/services/plot-farm.jpg',
-    width: 2400,
-    height: 1600,
+    src: '/images/services/plot-farm.webp',
+    width: 1536,
+    height: 1024,
     alt: 'Maintained farmland near Chennai',
     prompt: `Lush green farmland near Chennai with coconut grove, a clean dirt access path and new fencing, soft golden morning light, wide 3:2. ${STYLE}`,
   },
 
   /* ------------------------------- About ------------------------------- */
   aboutHero: {
-    src: '/images/about/about-hero.jpg',
-    width: 2560,
-    height: 1440,
+    src: '/images/about/about-hero.webp',
+    width: 1536,
+    height: 864,
     alt: '',
     prompt: `Quiet leafy residential street in Adyar, Chennai, with independent houses and apartment buildings, morning sun filtering through trees, 16:9, room for overlay text. ${STYLE}`,
   },
   aboutTeam: {
-    src: '/images/about/team.jpg',
-    width: 1600,
-    height: 2000,
-    alt: 'The Konnect Realty team',
+    src: '/images/about/walkthrough.webp',
+    width: 1024,
+    height: 1280,
+    alt: 'Property manager walking through a freshly cleaned apartment',
     source: 'client',
     prompt: 'Best: a real photo of your team or office. (AI fallback: Indian property management team of four in a bright modern office, smiling, portrait 4:5.)',
   },
   aboutDetail: {
-    src: '/images/about/detail.jpg',
-    width: 1600,
-    height: 1200,
+    src: '/images/about/detail.webp',
+    width: 1024,
+    height: 1280,
     alt: 'Property manager inspecting a balcony',
     prompt: `Close-up of a property manager's hands holding a checklist clipboard on a sunny balcony overlooking Chennai rooftops, 4:3. ${STYLE}`,
   },
 
   /* --------------------------- Contact / misc -------------------------- */
   contactOffice: {
-    src: '/images/contact/office.jpg',
-    width: 1600,
-    height: 2000,
-    alt: 'Konnect Realty office in Adyar',
+    src: '/images/contact/office.webp',
+    width: 1536,
+    height: 864,
+    alt: 'Bright office reception',
     source: 'client',
     prompt: 'Real photo of your Adyar office exterior or reception. (AI fallback: warm modern reception with wooden reception desk and plants, portrait 4:5.)',
   },
 
   /* ----------------------------- Projects ----------------------------- */
-  projSeelaMart: { src: '/images/projects/seela-mart.jpg', width: 1600, height: 1200, alt: 'Seela Mart, Adyar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
-  projMarieClaire: { src: '/images/projects/marie-claire.jpg', width: 1600, height: 1200, alt: 'Marie Claire Salon, Indira Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
-  projFika: { src: '/images/projects/fika.jpg', width: 1600, height: 1200, alt: 'Fika café, Gandhi Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
-  projBhavyam: { src: '/images/projects/bhavyam.jpg', width: 1600, height: 1200, alt: 'Bhavyam restaurant, Anna Nagar', source: 'client', prompt: 'Real project photo (reuse from current site).' },
+  projSeelaMart: { src: '/images/projects/seela-mart.webp', width: 1536, height: 1024, alt: 'Illustration of a supermarket and fitness studio building', source: 'ai', prompt: 'AI illustration (ChatGPT). Replace with a real photo of the project when available.' },
+  projMarieClaire: { src: '/images/projects/marie-claire.webp', width: 1536, height: 1024, alt: 'Illustration of a premium salon interior', source: 'ai', prompt: 'AI illustration (ChatGPT). Replace with a real photo of the project when available.' },
+  projFika: { src: '/images/projects/fika.webp', width: 1536, height: 1024, alt: 'Illustration of a café interior', source: 'ai', prompt: 'AI illustration (ChatGPT). Replace with a real photo of the project when available.' },
+  projBhavyam: { src: '/images/projects/bhavyam.webp', width: 1536, height: 1024, alt: 'Illustration of a South Indian restaurant dining hall', source: 'ai', prompt: 'AI illustration (ChatGPT). Replace with a real photo of the project when available.' },
 
   /* ------------------- 3D isometric renders ------------------- */
   // iso-house is from konnectrealty.com; the other four were regenerated in ChatGPT at
@@ -269,34 +250,17 @@ export const assets = {
   },
 
   /* ------------------------------- Blog ------------------------------- */
-  blogNri: {
-    src: '/images/blog/nri.jpg',
-    width: 1200,
-    height: 800,
-    alt: '',
-    prompt: `Indian professional abroad on a video call on a laptop, showing a Chennai apartment on screen, cosy home office, evening light, 3:2. ${STYLE}`,
-  },
-  blogGuide: {
-    src: '/images/blog/guide.jpg',
-    width: 1200,
-    height: 800,
-    alt: '',
-    prompt: `Flat-lay of house keys, a rental agreement document, reading glasses and a cup of filter coffee on a teak table, top-down, 3:2. ${STYLE}`,
-  },
-  blogMarket: {
-    src: '/images/blog/market.jpg',
-    width: 1200,
-    height: 800,
-    alt: '',
-    prompt: `Modern glass commercial towers along OMR IT corridor in Chennai, blue sky, low-angle view, 3:2. ${STYLE}`,
-  },
-  blogMaintenance: {
-    src: '/images/blog/maintenance.jpg',
-    width: 1200,
-    height: 800,
-    alt: '',
-    prompt: `Technician fixing a kitchen sink tap in a clean Chennai apartment, tools neatly arranged, bright daylight, 3:2. ${STYLE}`,
-  },
+  /* Cover images from the posts on konnectrealty.com (text is part of the artwork). */
+  blogFurnished: { src: '/images/blog/furnished-vs-unfurnished.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogTenantScreening: { src: '/images/blog/tenant-screening.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogTenantsLeave: { src: '/images/blog/tenants-leave.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogPropertyTax: { src: '/images/blog/property-tax.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogNriHomeowners: { src: '/images/blog/nri-homeowners.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogPmGuide: { src: '/images/blog/pm-company-guide.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogVacancy: { src: '/images/blog/rental-vacancy.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogPmCharges: { src: '/images/blog/pm-charges.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogVacantProperty: { src: '/images/blog/vacant-property.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
+  blogTenantVacates: { src: '/images/blog/tenant-vacates.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },
 } satisfies Record<string, Asset>
 
 export type AssetKey = keyof typeof assets

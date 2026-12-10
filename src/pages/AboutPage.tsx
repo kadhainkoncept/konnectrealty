@@ -1,5 +1,4 @@
 import { ContactSection } from '../components/sections/ContactSection'
-import { CtaBand } from '../components/sections/CtaBand'
 import { PageHero } from '../components/sections/PageHero'
 import { StatsBand } from '../components/sections/StatsBand'
 import { Testimonials } from '../components/sections/Testimonials'
@@ -20,10 +19,10 @@ export default function AboutPage() {
       <PageHero label="About Us" strong="Reliable Management" soft="for Valuable Properties." image="aboutHero" />
 
       {/* Who we are: text centred, photos scattered either side */}
-      <section className="overflow-x-clip bg-white py-28 sm:py-36">
+      <section className="overflow-x-clip bg-white py-20 sm:py-36">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="hidden self-start lg:col-span-3 lg:block lg:-rotate-6">
-            <ParallaxImage asset="aboutTeam" speed={0.08} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+            <ParallaxImage asset="aboutTeam" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.08} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
           </Reveal>
           <div className="text-center lg:col-span-6">
             <Reveal className="inline-flex rounded-full border border-ink/15 px-4 py-1.5 text-sm font-medium text-sand-dark">Who We Are</Reveal>
@@ -33,11 +32,11 @@ export default function AboutPage() {
             ))}
           </div>
           <Reveal delay={150} className="hidden self-end lg:col-span-3 lg:block lg:rotate-6">
-            <ParallaxImage asset="aboutDetail" speed={0.1} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+            <ParallaxImage asset="aboutDetail" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.1} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
           </Reveal>
           <div className="grid grid-cols-2 gap-4 lg:hidden">
-            <ParallaxImage asset="aboutTeam" speed={0.06} className="aspect-[4/5] -rotate-3 rounded-[1.25rem]" />
-            <ParallaxImage asset="aboutDetail" speed={0.06} className="mt-10 aspect-[4/5] rotate-3 rounded-[1.25rem]" />
+            <ParallaxImage asset="aboutTeam" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.06} className="aspect-[4/5] -rotate-3 rounded-[1.25rem]" />
+            <ParallaxImage asset="aboutDetail" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.06} className="mt-10 aspect-[4/5] rotate-3 rounded-[1.25rem]" />
           </div>
         </div>
       </section>
@@ -49,7 +48,6 @@ export default function AboutPage() {
       <ApproachEditorial />
 
       <Testimonials variant="wall" />
-      <CtaBand variant="inset" strong="Let’s talk about" soft="your property." marquee={['Reliable Management', 'Valuable Properties']} />
       <ContactSection />
     </>
   )

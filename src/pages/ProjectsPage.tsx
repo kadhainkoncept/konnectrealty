@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         lead="From repositioning commercial buildings to placing global brands in the right address, here is some of our recent work across Chennai."
       />
       {/* Stacking cards: each project pins under the header and the next one slides over it. */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-32">
         <div className="container-x space-y-8">
           {projects.map((p, i) => (
             <ProjectCard key={p.title} project={p} index={i} />

@@ -10,7 +10,7 @@ const photos = ['introOwners', 'introInspection', 'introInterior', 'introPlot'] 
 /** "Why Konnect": label column + big two-tone statement, wide parallax image, photo row. */
 export function IntroSection() {
   return (
-    <section className="bg-white pt-28 pb-32 sm:pt-36">
+    <section className="overflow-x-clip bg-white pt-20 pb-20 sm:pt-36 sm:pb-32">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="label lg:col-span-5">Why Konnect</Reveal>
@@ -23,11 +23,11 @@ export function IntroSection() {
           />
         </div>
 
-        <div className="mt-20">
+        <div className="mt-12 sm:mt-20">
           <HomeShowcase />
         </div>
 
-        <div className="mt-24 grid gap-10 lg:grid-cols-12">
+        <div className="mt-14 sm:mt-24 grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 className="display-md max-w-md">{homeIntro.title}</h2>
           </Reveal>
@@ -41,16 +41,16 @@ export function IntroSection() {
           </div>
         </div>
 
-        <div className="mt-28 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-16 sm:mt-28 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {photos.map((key, i) => (
             <Reveal key={key} variant="clip" delay={i * 90} className={i % 2 ? 'lg:mt-16' : ''}>
-              <Img asset={key} className="aspect-[4/5] w-full object-cover" />
+              <Img asset={key} sizes="(min-width: 1024px) 22vw, 50vw" className="aspect-[4/5] w-full object-cover" />
             </Reveal>
           ))}
         </div>
 
         <ScrollWords
-          className="mx-auto mt-24 max-w-3xl text-center text-[clamp(1.4rem,2.3vw,2rem)] leading-snug font-medium tracking-[-0.02em]"
+          className="mx-auto mt-14 sm:mt-24 max-w-3xl text-center text-[clamp(1.4rem,2.3vw,2rem)] leading-snug font-medium tracking-[-0.02em]"
           segments={[
             { text: 'Tenants. Rent. Repairs. Paperwork.' },
             { text: 'We handle the details, so your property stays secure, well-maintained and profitable.', muted: true },

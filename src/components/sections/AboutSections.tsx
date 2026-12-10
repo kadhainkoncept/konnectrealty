@@ -13,7 +13,7 @@ import { TwoTone } from '../ui/TwoTone'
 export function ValuesPanels() {
   const [active, setActive] = useState(0)
   return (
-    <section className="bg-ink py-28 text-white sm:py-36">
+    <section className="bg-ink py-20 sm:py-28 text-white sm:py-36">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
@@ -65,7 +65,7 @@ export function ApartBento() {
   const spans = ['lg:col-span-2', '', '', 'lg:col-span-2', 'lg:col-span-2', '']
   const tones = ['bg-ink text-white', 'bg-mist', 'border border-ink/15', 'bg-peach', 'bg-mist', 'border border-ink/15']
   return (
-    <section className="bg-white py-28 sm:py-36">
+    <section className="bg-white py-20 sm:py-36">
       <div className="container-x">
         <Reveal className="max-w-2xl">
           <TwoTone strong="What Sets" soft="Us Apart." />
@@ -103,6 +103,7 @@ export function ApartBento() {
 export function WhyChooseScroll() {
   const track = useRef<HTMLDivElement>(null)
   const [dist, setDist] = useState(0)
+  const [wide, setWide] = useState(false)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -112,31 +113,33 @@ export function WhyChooseScroll() {
       const box = el.parentElement!
       const cs = getComputedStyle(box)
       const inner = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-      setDist(!reduced && window.innerWidth >= 1024 ? Math.max(0, el.scrollWidth - inner) : 0)
+      const w = !reduced && window.innerWidth >= 1024
+      setWide(w)
+      setDist(w ? Math.max(0, el.scrollWidth - inner) : 0)
     }
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [reduced])
+  }, [reduced, wide])
 
   const section = useScrollProgress<HTMLElement>((p) => {
     if (track.current) track.current.style.transform = dist ? `translate3d(${-p * dist}px,0,0)` : ''
   })
 
-  const pinned = dist > 0
+  const pinned = wide && dist > 0
   return (
     <section ref={section} className="bg-mist" style={pinned ? { height: `calc(100vh + ${dist}px)` } : undefined}>
-      <div className={pinned ? 'sticky top-0 flex h-screen items-center overflow-hidden' : 'py-28 sm:py-36'}>
-        <div className={`container-x ${pinned ? '' : 'overflow-x-auto pb-4'}`}>
-          <div ref={track} className={`flex w-max gap-5 ${pinned ? 'will-change-transform' : 'snap-x snap-mandatory'}`}>
-            <div className="flex w-[min(82vw,460px)] shrink-0 snap-start flex-col justify-between gap-10 pr-6 lg:w-[480px]">
+      <div className={pinned ? 'sticky top-0 flex h-screen items-center overflow-hidden' : 'py-20 sm:py-36'}>
+        <div className={"container-x"}>
+          <div ref={track} className={wide ? `flex w-max gap-5 ${pinned ? 'will-change-transform' : ''}` : 'grid gap-4 sm:grid-cols-2 sm:gap-5'}>
+            <div className={`flex shrink-0 flex-col justify-between gap-6 pb-4 sm:gap-8 ${wide ? 'w-[480px] gap-10 pr-6 pb-0' : 'sm:col-span-2 sm:pb-6'}`}>
               <TwoTone strong="Why Property Owners" soft="Choose Konnect Realty." />
               <p className="text-lg leading-relaxed text-ink/65">{whyChoose.lead}</p>
             </div>
             {whyChoose.items.map((w, i) => (
-              <article key={w.title} className="flex min-h-[420px] w-[min(82vw,400px)] shrink-0 snap-start flex-col rounded-[1.75rem] bg-white p-8 sm:p-10">
-                <span className="text-[5rem] leading-none font-semibold tracking-[-0.05em] text-sand/70 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-auto pt-10 text-2xl leading-tight font-medium tracking-tight">{w.title}</h3>
+              <article key={w.title} className={`flex shrink-0 flex-col rounded-[1.75rem] bg-white p-7 sm:p-10 ${wide ? 'min-h-[420px] w-[400px]' : 'sm:min-h-[340px]'}`}>
+                <span className="text-[3.5rem] leading-none font-semibold tracking-[-0.05em] text-sand/70 tabular-nums sm:text-[5rem]">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-auto pt-6 text-2xl leading-tight sm:pt-10 font-medium tracking-tight">{w.title}</h3>
                 <p className="mt-4 leading-relaxed text-ink/60">{w.text}</p>
               </article>
             ))}
@@ -150,14 +153,14 @@ export function WhyChooseScroll() {
 /** Approach as an editorial spread: serif pull-quote, then the rest in columns. */
 export function ApproachEditorial() {
   return (
-    <section className="bg-cream py-28 sm:py-36">
+    <section className="bg-cream py-20 sm:py-36">
       <div className="container-x">
         <Reveal className="label text-center text-sand-dark">Our Approach to Property Management and Real Estate</Reveal>
         <Reveal delay={80} className="relative mx-auto mt-10 max-w-5xl text-center">
           <span aria-hidden className="block font-serif text-[7rem] leading-[0.5] text-sand">“</span>
           <p className="mt-2 font-serif text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.35] text-ink">{approach[0]}</p>
         </Reveal>
-        <div className="mt-20 grid gap-10 border-t border-ink/15 pt-12 md:grid-cols-3">
+        <div className="mt-12 sm:mt-20 grid gap-10 border-t border-ink/15 pt-12 md:grid-cols-3">
           {approach.slice(1).map((p, i) => (
             <Reveal key={i} delay={i * 80} as="p" className="leading-relaxed text-ink/65">
               {p}

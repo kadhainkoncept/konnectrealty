@@ -25,14 +25,14 @@ function TestimonialSwitcher() {
   }, [active, paused])
 
   return (
-    <section className="bg-mist py-28 sm:py-36">
+    <section className="bg-mist py-20 sm:py-36">
       <div className="container-x">
         <Reveal>
           <TwoTone strong="Hear From" soft="Happy Homeowners." />
         </Reveal>
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-7">
-            <ParallaxImage asset="testimonialPhoto" speed={0.08} className="aspect-[16/15] w-full" />
+            <ParallaxImage asset="testimonialPhoto" sizes="(min-width: 1024px) 45vw, 100vw" speed={0.08} className="aspect-[16/15] w-full" />
           </Reveal>
           <div
             className="flex flex-col lg:col-span-5"
@@ -105,7 +105,7 @@ function TestimonialWall() {
   const n = testimonials.length
   const columns = [0, 1, 2].map((c) => testimonials.map((_, i) => testimonials[(i + c * 2) % n]))
   return (
-    <section className="overflow-hidden bg-mist py-28 sm:py-36">
+    <section className="overflow-hidden bg-mist py-20 sm:py-36">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="inline-flex rounded-full bg-white px-4 py-1.5 text-sm font-medium text-sand-dark">Testimonials</span>

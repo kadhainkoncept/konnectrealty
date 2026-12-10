@@ -50,7 +50,7 @@ export function HomeShowcase() {
         <div className="relative grid items-center gap-4 p-5 [transform-style:preserve-3d] sm:p-8 lg:grid-cols-12 lg:gap-0 lg:p-0">
           {/* The model with its pins */}
           <div className="relative mx-auto aspect-[1250/1035] w-full max-w-[640px] [transform-style:preserve-3d] lg:order-2 lg:col-span-7 lg:max-w-none">
-            <Img asset="isoVilla" className="size-full object-contain drop-shadow-[0_30px_30px_rgba(110,80,40,0.22)]" />
+            <Img asset="isoVilla" sizes="(min-width: 1024px) 55vw, 100vw" className="size-full object-contain drop-shadow-[0_30px_30px_rgba(110,80,40,0.22)]" />
             {spots.map((s, i) => (
               <TiltLayer key={s.title} depth={45} className="absolute" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
                 <button
