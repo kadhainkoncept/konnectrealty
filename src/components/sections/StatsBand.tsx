@@ -32,7 +32,7 @@ export function StatsBand({ tone = 'light', variant = 'band' }: Props) {
                 asset="isoHouse"
                 sizes="360px"
                 decorative
-                className="animate-float pointer-events-none absolute -right-6 bottom-24 w-[58%] max-w-[360px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.5)] sm:bottom-16"
+                className="pointer-events-none absolute -right-6 bottom-24 w-[58%] max-w-[360px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.5)] sm:bottom-16"
               />
               <p className="relative text-[clamp(3.5rem,8vw,7rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap">{num(aum)}</p>
             </Reveal>

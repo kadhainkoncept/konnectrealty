@@ -1,126 +1,64 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { services } from '../../data/services'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { Button } from '../ui/Button'
-import { ArrowRight } from '../ui/Icons'
+import { ArrowUpRight } from '../ui/Icons'
 import { Img } from '../ui/Img'
 import { Reveal } from '../ui/Reveal'
 import { TwoTone } from '../ui/TwoTone'
 
-/**
- * Dark list of services with a giant word per row. On desktop, the service's 3D render
- * follows the cursor and leans with its movement (the "hover preview" pattern on 21st.dev);
- * keyboard focus shows it beside the row. On touch screens each row shows a small render inline.
- */
+/** Bento spans for the four service tiles: one large, two medium, one wide. */
+const spans = [
+  'md:col-span-6 lg:col-span-7 lg:row-span-2 min-h-[380px] lg:min-h-0',
+  'md:col-span-3 lg:col-span-5 min-h-[300px]',
+  'md:col-span-3 lg:col-span-5 min-h-[300px]',
+  'md:col-span-6 lg:col-span-12 min-h-[300px] lg:min-h-[320px]',
+]
+const sizes = ['(min-width: 1024px) 58vw, 100vw', '(min-width: 1024px) 42vw, (min-width: 768px) 50vw, 100vw', '(min-width: 1024px) 42vw, (min-width: 768px) 50vw, 100vw', '100vw']
+
+/** Dark bento of the four service lines: photo tiles with the name, summary and a link. */
 export function ServicesList({ showHeading = true }: { showHeading?: boolean }) {
-  const [active, setActive] = useState(-1)
-  const section = useRef<HTMLElement>(null)
-  const follower = useRef<HTMLDivElement>(null)
-  const target = useRef({ x: 0, y: 0 })
-  const reduced = usePrefersReducedMotion()
-
-  // Smoothly chase the pointer; the lean comes from horizontal speed.
-  useEffect(() => {
-    if (active < 0) return
-    const el = follower.current
-    if (!el) return
-    let x = target.current.x, y = target.current.y, frame = 0
-    const tick = () => {
-      const k = reduced ? 1 : 0.14
-      const dx = (target.current.x - x) * k
-      x += dx
-      y += (target.current.y - y) * k
-      const lean = reduced ? 0 : Math.max(-18, Math.min(18, dx * 0.6))
-      el.style.transform = `translate3d(${x - 150}px, ${y - 150}px, 0) perspective(900px) rotateY(${lean}deg) rotateZ(${lean * 0.3}deg)`
-      frame = requestAnimationFrame(tick)
-    }
-    tick()
-    return () => cancelAnimationFrame(frame)
-  }, [active, reduced])
-
-  const moveTo = (clientX: number, clientY: number) => {
-    const r = section.current!.getBoundingClientRect()
-    target.current = { x: clientX - r.left, y: clientY - r.top }
-  }
-
   return (
-    <section ref={section} className="relative overflow-hidden bg-ink py-20 sm:py-28 text-white sm:py-36">
-      {showHeading && (
-        <div className="container-x mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <Reveal>
-            <TwoTone strong="What We" soft="Offer." invert className="display-lg" />
-          </Reveal>
-          <Reveal delay={100} className="max-w-md text-lg text-white/60">
-            Four in-house service lines, one accountable partner for every stage of property ownership.
-          </Reveal>
-        </div>
-      )}
-      <ul
-        className="border-t border-white/15"
-        onPointerMove={(e) => e.pointerType === 'mouse' && moveTo(e.clientX, e.clientY)}
-        onPointerLeave={() => setActive(-1)}
-      >
-        {services.map((s, i) => (
-          <li key={s.path} className="border-b border-white/15">
-            <Link
-              to={s.path}
-              className="group relative block"
-              onPointerEnter={(e) => {
-                if (e.pointerType !== 'mouse') return
-                moveTo(e.clientX, e.clientY)
-                setActive(i)
-              }}
-              onFocus={(e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                moveTo(r.left + r.width * 0.78, r.top + r.height / 2)
-                setActive(i)
-              }}
-              onBlur={() => setActive(-1)}
-            >
-              <div className="absolute inset-0 bg-white/[0.04] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-              <div className="container-x relative grid items-center gap-6 py-12 lg:grid-cols-12 lg:py-16">
-                <div className="flex items-center justify-between lg:col-span-1">
-                  <span className="grid size-11 place-items-center rounded-full border border-white/60 text-sm">{i + 1}</span>
-                  <span className="grid size-24 place-items-center rounded-2xl bg-[#f4e0c8] p-2 lg:hidden">
-                    <Img asset={s.render} sizes="96px" decorative className="max-h-full object-contain" />
+    <section className="bg-ink py-20 text-white sm:py-36">
+      <div className="container-x">
+        {showHeading && (
+          <div className="mb-12 flex flex-col justify-between gap-8 sm:mb-16 lg:flex-row lg:items-end">
+            <Reveal>
+              <TwoTone strong="What We" soft="Offer." invert className="display-lg" />
+            </Reveal>
+            <Reveal delay={100} className="max-w-md text-lg text-white/60">
+              Four in-house service lines, one accountable partner for every stage of property ownership.
+            </Reveal>
+          </div>
+        )}
+        <ul className="grid gap-4 md:grid-cols-6 lg:auto-rows-[300px] lg:grid-cols-12">
+          {services.map((s, i) => (
+            <Reveal as="li" key={s.path} delay={i * 80} className={`relative ${spans[i]}`}>
+              <Link
+                to={s.path}
+                className="group absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[2rem] p-6 sm:p-8"
+              >
+                <Img
+                  asset={s.image}
+                  sizes={sizes[i]}
+                  decorative
+                  className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-[var(--ease-out-soft)] group-hover:scale-105"
+                />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/5" />
+                <div className="relative flex items-start justify-between">
+                  <span className="rounded-full border border-white/40 px-3.5 py-1 text-sm tabular-nums text-white/85 backdrop-blur-sm">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="grid size-11 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-45 group-focus-visible:rotate-45">
+                    <ArrowUpRight className="size-5" />
                   </span>
                 </div>
-                <div className="lg:col-span-4">
-                  <h3 className="text-2xl font-medium tracking-tight">{s.name}</h3>
-                  <p className="mt-3 max-w-sm leading-relaxed text-white/65">{s.summary}</p>
+                <div className="relative max-w-md">
+                  <h3 className={`font-medium tracking-tight ${i === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{s.name}</h3>
+                  <p className={`mt-3 leading-relaxed text-white/75 ${i === 0 ? "" : "line-clamp-3"}`}>{s.summary}</p>
                 </div>
-                <span className="text-[clamp(3.2rem,9vw,8.5rem)] leading-none font-medium tracking-[-0.04em] transition-transform duration-700 group-hover:translate-x-4 lg:col-span-6">
-                  {s.word}
-                </span>
-                <ArrowRight className="hidden size-14 -translate-x-6 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:col-span-1 lg:block" />
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* Cursor-following 3D render (desktop) */}
-      <div ref={follower} aria-hidden className="pointer-events-none absolute top-0 left-0 z-10 hidden size-[300px] lg:block">
-        <div
-          className={`relative size-full rounded-[1.75rem] bg-[radial-gradient(circle_at_50%_40%,#fbefe1,#f4e0c8_60%,#e9cdab)] shadow-[0_40px_80px_rgba(0,0,0,0.45)] transition-[scale,opacity] duration-500 ease-out ${
-            active >= 0 ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
-          }`}
-        >
-          {services.map((s, i) => (
-            <Img
-              key={s.path}
-              asset={s.render}
-              sizes="320px"
-              decorative
-              className={`absolute inset-0 size-full object-contain p-7 transition-opacity duration-300 ${active === i ? 'opacity-100' : 'opacity-0'}`}
-            />
+              </Link>
+            </Reveal>
           ))}
-        </div>
-      </div>
-
-      <div className="container-x mt-14">
-        <Button to="/konnect-services/" variant="light">View All Services</Button>
+        </ul>
       </div>
     </section>
   )

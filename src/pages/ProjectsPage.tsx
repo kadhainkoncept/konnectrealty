@@ -4,6 +4,9 @@ import { ProjectCard } from '../components/sections/ProjectCard'
 import { Seo } from '../components/ui/Seo'
 import { projects } from '../data/content'
 
+/** Bento widths: alternating wide and narrow tiles. */
+const spans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7']
+
 export default function ProjectsPage() {
   return (
     <>
@@ -19,9 +22,15 @@ export default function ProjectsPage() {
       />
       {/* Stacking cards: each project pins under the header and the next one slides over it. */}
       <section className="bg-white py-16 sm:py-32">
-        <div className="container-x space-y-8">
+        <div className="container-x grid gap-4 lg:grid-cols-12">
           {projects.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+            <ProjectCard
+              key={p.title}
+              project={p}
+              index={i}
+              className={`min-h-[460px] sm:min-h-[520px] ${spans[i % spans.length]}`}
+              sizes={spans[i % spans.length] === 'lg:col-span-7' ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 42vw, 100vw'}
+            />
           ))}
         </div>
       </section>

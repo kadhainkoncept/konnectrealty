@@ -18,26 +18,24 @@ export default function AboutPage() {
       />
       <PageHero label="About Us" strong="Reliable Management" soft="for Valuable Properties." image="aboutHero" />
 
-      {/* Who we are: text centred, photos scattered either side */}
-      <section className="overflow-x-clip bg-white py-20 sm:py-36">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-          <Reveal className="hidden self-start lg:col-span-3 lg:block lg:-rotate-6">
-            <ParallaxImage asset="aboutTeam" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.08} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+      {/* Who we are: bento of the story tile and two photos */}
+      <section className="bg-white py-20 sm:py-36">
+        <div className="container-x grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+          <Reveal className="flex flex-col justify-between gap-10 rounded-[2rem] bg-mist p-7 sm:p-12 md:col-span-2 lg:col-span-6">
+            <span className="w-fit rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm font-medium text-sand-dark">Who We Are</span>
+            <div>
+              <ScrollWords segments={[{ text: aboutWhoWeAre[0] }]} className="text-[clamp(1.35rem,2.1vw,1.9rem)] leading-snug font-medium tracking-[-0.02em]" />
+              {aboutWhoWeAre.slice(1).map((p, i) => (
+                <Reveal key={i} delay={i * 80} as="p" className="mt-6 text-lg leading-relaxed text-ink/60">{p}</Reveal>
+              ))}
+            </div>
           </Reveal>
-          <div className="text-center lg:col-span-6">
-            <Reveal className="inline-flex rounded-full border border-ink/15 px-4 py-1.5 text-sm font-medium text-sand-dark">Who We Are</Reveal>
-            <ScrollWords segments={[{ text: aboutWhoWeAre[0] }]} className="display-md mt-8" />
-            {aboutWhoWeAre.slice(1).map((p, i) => (
-              <Reveal key={i} delay={i * 80} as="p" className="mt-8 text-lg leading-relaxed text-ink/60">{p}</Reveal>
-            ))}
-          </div>
-          <Reveal delay={150} className="hidden self-end lg:col-span-3 lg:block lg:rotate-6">
-            <ParallaxImage asset="aboutDetail" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.1} className="aspect-[4/5] rounded-[1.5rem] shadow-[0_30px_60px_rgba(28,25,21,0.15)]" />
+          <Reveal variant="clip" delay={100} className="min-h-[360px] overflow-hidden rounded-[2rem] lg:col-span-3">
+            <ParallaxImage asset="aboutTeam" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" speed={0.06} className="size-full" />
           </Reveal>
-          <div className="grid grid-cols-2 gap-4 lg:hidden">
-            <ParallaxImage asset="aboutTeam" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.06} className="aspect-[4/5] -rotate-3 rounded-[1.25rem]" />
-            <ParallaxImage asset="aboutDetail" sizes="(min-width: 1024px) 22vw, 50vw" speed={0.06} className="mt-10 aspect-[4/5] rotate-3 rounded-[1.25rem]" />
-          </div>
+          <Reveal variant="clip" delay={180} className="min-h-[360px] overflow-hidden rounded-[2rem] lg:col-span-3">
+            <ParallaxImage asset="aboutDetail" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" speed={0.06} className="size-full" />
+          </Reveal>
         </div>
       </section>
 
@@ -47,7 +45,7 @@ export default function AboutPage() {
       <WhyChooseScroll />
       <ApproachEditorial />
 
-      <Testimonials variant="wall" />
+      <Testimonials />
       <ContactSection />
     </>
   )

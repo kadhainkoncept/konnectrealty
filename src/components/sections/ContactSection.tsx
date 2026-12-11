@@ -77,7 +77,7 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
           </Reveal>
         </div>
 
-        <ul className={`${heading ? "mt-10 sm:mt-16" : ""} grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
+        <ul className={`${heading ? "mt-10 sm:mt-16" : ""} grid gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4`}>
           {cards.map(({ icon: Icon, title, body }, i) => (
             <Reveal as="li" key={title} delay={i * 70} className="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 sm:flex-col sm:gap-0 sm:p-7">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-peach text-sand-dark">
@@ -99,7 +99,7 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
                 <h3 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-medium tracking-tight">For a Free Property Evaluation</h3>
                 <p className="mt-5 max-w-sm text-white/60">Share a few details about your property and our team will reach out to you.</p>
               </div>
-              <Img asset="isoNri" sizes="340px" decorative className="animate-float mx-auto hidden w-[78%] max-w-[340px] lg:block drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
+              <Img asset="isoNri" sizes="340px" decorative className="mx-auto hidden w-[78%] max-w-[340px] lg:block drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
             </div>
             <div className="p-6 sm:p-12 lg:col-span-7">
               {sent ? (

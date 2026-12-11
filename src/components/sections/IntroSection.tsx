@@ -6,8 +6,10 @@ import { HomeShowcase } from './HomeShowcase'
 import { Reveal } from '../ui/Reveal'
 
 const photos = ['introOwners', 'introInspection', 'introInterior', 'introPlot'] as const
+/** Bento spans: one large tile, two small, one wide. */
+const tiles = ['col-span-2 row-span-2', '', '', 'col-span-2']
 
-/** "Why Konnect": label column + big two-tone statement, wide parallax image, photo row. */
+/** "Why Konnect": label column + big two-tone statement, showcase bento, photo bento. */
 export function IntroSection() {
   return (
     <section className="overflow-x-clip bg-white pt-20 pb-20 sm:pt-36 sm:pb-32">
@@ -41,10 +43,14 @@ export function IntroSection() {
           </div>
         </div>
 
-        <div className="mt-16 sm:mt-28 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-16 grid auto-rows-[180px] grid-cols-2 gap-4 sm:mt-28 sm:auto-rows-[240px] lg:grid-cols-4 lg:auto-rows-[260px]">
           {photos.map((key, i) => (
-            <Reveal key={key} variant="clip" delay={i * 90} className={i % 2 ? 'lg:mt-16' : ''}>
-              <Img asset={key} sizes="(min-width: 1024px) 22vw, 50vw" className="aspect-[4/5] w-full object-cover" />
+            <Reveal key={key} variant="clip" delay={i * 90} className={`overflow-hidden rounded-[1.5rem] ${tiles[i]}`}>
+              <Img
+                asset={key}
+                sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
+                className="size-full object-cover transition-transform duration-1000 ease-[var(--ease-out-soft)] hover:scale-105"
+              />
             </Reveal>
           ))}
         </div>

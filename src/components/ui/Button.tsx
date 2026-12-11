@@ -23,7 +23,7 @@ type Props = {
 
 /** Pill button with arrow. Internal `to`, external `href`, or a <button>. */
 export function Button({ to, href, variant = 'dark', children, className = '', type = 'button', arrow = true }: Props) {
-  const cls = `group inline-flex items-center gap-3 whitespace-nowrap rounded-full px-7 py-3.5 text-base font-medium transition-colors duration-300 ${styles[variant]} ${className}`
+  const cls = `group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-5 py-3.5 sm:gap-3 sm:px-7 text-base font-medium transition-colors duration-300 ${styles[variant]} ${className}`
   const content = (
     <>
       <span>{children}</span>

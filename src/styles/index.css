@@ -87,31 +87,19 @@
 .animate-marquee {
   animation: marquee 45s linear infinite;
 }
-
-/* Vertical loop for testimonial columns; `reverse` runs it downwards. */
-@keyframes marquee-y {
-  to {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-.animate-marquee-y {
-  animation: marquee-y 60s linear infinite;
-}
 .animate-marquee:hover,
-.animate-marquee:focus-within,
-.animate-marquee-y:hover,
-.animate-marquee-y:focus-within {
+.animate-marquee:focus-within {
   animation-play-state: paused;
 }
 
-/* Gentle hover-in-place for 3D renders. Animates `translate`, so it stacks with transforms. */
-@keyframes float {
-  50% {
-    translate: 0 -12px;
+/* Slow settle for the home hero photo. */
+@keyframes settle {
+  from {
+    scale: 1.12;
   }
 }
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.animate-settle {
+  animation: settle 2.4s var(--ease-out-soft) both;
 }
 
 /* Image wipe-in for <Reveal variant="clip"> */
@@ -131,8 +119,7 @@
     transition: none;
   }
   .animate-marquee,
-  .animate-marquee-y,
-  .animate-float {
+  .animate-settle {
     animation: none;
   }
   .reveal-clip {

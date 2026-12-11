@@ -60,9 +60,9 @@ export default function ServicePage() {
               {service.offerLead}
             </Reveal>
           </div>
-          <div className="mt-16 grid gap-5 md:grid-cols-2">
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
             {service.offerings.map((o, i) => (
-              <Reveal key={o.title} delay={(i % 2) * 100}>
+              <Reveal key={o.title} delay={(i % 2) * 100} className={i === 0 || i === 3 ? 'lg:col-span-7' : 'lg:col-span-5'}>
                 <SpotlightCard className="h-full p-8 sm:p-10">
                   <div className="flex items-start justify-between gap-6">
                     <h3 className="text-[clamp(1.4rem,2vw,1.85rem)] leading-tight font-medium tracking-[-0.02em]">{o.title}</h3>
