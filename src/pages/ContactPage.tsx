@@ -10,7 +10,7 @@ export default function ContactPage() {
         title="Contact Konnect Realty | Chennai Property Management Experts"
         description="Talk to Konnect Realty in Adyar, Chennai for a free property evaluation. Call +91 98840 68317 or email konnect@konnectrealty.com."
       />
-      <PageHero variant="center" label="Contact" strong="Let’s Talk." soft="Konnect with an expert." image="contactOffice" />
+      <PageHero variant="center" label="Contact" strong="Let’s Talk." soft="Konnect with an expert." pop="popContact" />
       <ContactSection heading={false} />
       <section className="bg-white pb-28">
         <div className="container-x">

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { AssetKey } from '../../data/assets'
 import { ParallaxImage } from '../ui/ParallaxImage'
-import { RenderCard } from '../ui/RenderCard'
+import { PopFrame } from '../ui/PopFrame'
 import { Reveal } from '../ui/Reveal'
 
 type Props = {
@@ -13,17 +13,21 @@ type Props = {
   children?: ReactNode
   /**
    * default: title, lead to the right, wide image below.
-   * split: title and lead on the left, a 3D render card on the right (needs `render`),
+   * split: title and lead on the left, a 3D render rising out of a box on the right (needs `render`),
    *        image wiping in below (the "3D hero" pattern on 21st.dev).
    * center: everything centred, image in a rounded inset frame.
    */
   variant?: 'default' | 'split' | 'center'
   render?: AssetKey
+  /** center only: a transparent 3D render rising out of a light box under the title (instead of `image`). */
+  pop?: AssetKey
+  /** The pop render is cropped at its bottom: sit it flush on the box's bottom edge. */
+  popFlush?: boolean
 }
 
 const titleCls = 'text-[clamp(2.6rem,6.5vw,6rem)] leading-[1] font-normal tracking-[-0.04em]'
 
-export function PageHero({ label, strong, soft, lead, image, children, variant = 'default', render }: Props) {
+export function PageHero({ label, strong, soft, lead, image, children, variant = 'default', render, pop, popFlush }: Props) {
   const title = (
     <>
       {strong} {soft && <span className="text-muted">{soft}</span>}
@@ -41,8 +45,8 @@ export function PageHero({ label, strong, soft, lead, image, children, variant =
             {children && <Reveal delay={220} className="mt-10">{children}</Reveal>}
           </div>
           {render && (
-            <Reveal delay={200} className="mx-auto w-full max-w-[340px] md:col-span-5 md:max-w-[460px]">
-              <RenderCard asset={render} />
+            <Reveal delay={200} className="mx-auto w-full max-w-[380px] md:col-span-5 md:max-w-[500px]">
+              <PopFrame asset={render} priority sizes="(min-width: 768px) 40vw, 80vw" start={40} imgClassName="mx-auto w-[86%] pb-6 sm:pb-8" />
             </Reveal>
           )}
         </div>
@@ -65,7 +69,20 @@ export function PageHero({ label, strong, soft, lead, image, children, variant =
           {lead && <Reveal delay={160} as="p" className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-ink/70">{lead}</Reveal>}
           {children && <Reveal delay={220} className="mt-10 flex justify-center">{children}</Reveal>}
         </div>
-        {image && (
+        {pop && (
+          <Reveal delay={240} className="container-x mx-auto mt-12 max-w-[960px] sm:mt-16">
+            <PopFrame
+              asset={pop}
+              priority
+              start={popFlush ? 42 : 36}
+              shadow={!popFlush}
+              depth={popFlush ? 0 : 0.06}
+              sizes="(min-width: 768px) 560px, 90vw"
+              imgClassName={popFlush ? 'mx-auto w-[72%] max-w-[500px]' : 'mx-auto w-[86%] max-w-[560px] pb-6 sm:pb-10'}
+            />
+          </Reveal>
+        )}
+        {image && !pop && (
           <Reveal variant="clip" className="container-x mt-16">
             <ParallaxImage asset={image} priority speed={0.16} className="aspect-[16/10] w-full rounded-[2rem] sm:aspect-[21/8]" />
           </Reveal>

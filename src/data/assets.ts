@@ -249,6 +249,45 @@ export const assets = {
       'Regenerated in ChatGPT from the old site’s villa render. Hotspot positions in HomeShowcase.tsx are tied to this image: re-place them if it changes.',
   },
 
+  /* ---------------- Pop-out renders (rise out of a box, see PopFrame) ---------------- */
+  /* Made in ChatGPT with iso-nri as the style reference; tall subjects so they clear the box. */
+  popCtaVilla: {
+    src: '/images/pop/cta-villa.webp',
+    width: 1230,
+    height: 1246,
+    alt: 'A Konnect Realty manager handing house keys to a family at the gate of a Chennai villa',
+    transparent: true,
+    source: 'ai',
+    prompt: '3D render, same style as iso-nri: two-storey white Chennai villa, coconut palm, family of four receiving keys from a manager in a light blue shirt. Checkerboard removed locally.',
+  },
+  popContact: {
+    src: '/images/pop/contact-call.webp',
+    width: 1253,
+    height: 1254,
+    alt: 'A homeowner on a video call with a Konnect Realty manager on a giant phone',
+    transparent: true,
+    source: 'ai',
+    prompt: '3D render, same style as iso-nri: giant upright phone showing a manager on a video call, woman with coffee, small white house and palm, chat bubbles.',
+  },
+  popFaq: {
+    src: '/images/pop/faq-questions.webp',
+    width: 1242,
+    height: 1254,
+    alt: 'A homeowner with questions and a Konnect Realty manager with the answers in a folder',
+    transparent: true,
+    source: 'ai',
+    prompt: '3D render, same style as iso-nri: puzzled homeowner under three floating 3D question marks, manager pointing at a folder, white house and palm. Cropped at the bottom: shown flush on the box edge.',
+  },
+  popTeam: {
+    src: '/images/pop/about-team.webp',
+    width: 1122,
+    height: 1402,
+    alt: 'Three Konnect Realty property managers standing in front of an apartment building',
+    transparent: true,
+    source: 'ai',
+    prompt: '3D render, same style as iso-nri, 4:5: four-storey white apartment block, three managers in light blue shirts with a tablet, clipboard and keys.',
+  },
+
   /* ------------------------------- Blog ------------------------------- */
   /* Cover images from the posts on konnectrealty.com (text is part of the artwork). */
   blogFurnished: { src: '/images/blog/furnished-vs-unfurnished.webp', width: 1280, height: 720, alt: '', source: 'client', prompt: 'Post cover from konnectrealty.com.' },

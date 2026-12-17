@@ -177,6 +177,28 @@ Save each image at the exact path under `public`. The site picks it up automatic
 
 > Regenerated in ChatGPT from the old site’s villa render. Hotspot positions in HomeShowcase.tsx are tied to this image: re-place them if it changes.
 
+## pop
+
+### `public/images/pop/cta-villa.webp` ✅
+1230×1246 · AI · **Transparent PNG**
+
+> 3D render, same style as iso-nri: two-storey white Chennai villa, coconut palm, family of four receiving keys from a manager in a light blue shirt. Checkerboard removed locally.
+
+### `public/images/pop/contact-call.webp` ✅
+1253×1254 · AI · **Transparent PNG**
+
+> 3D render, same style as iso-nri: giant upright phone showing a manager on a video call, woman with coffee, small white house and palm, chat bubbles.
+
+### `public/images/pop/faq-questions.webp` ✅
+1242×1254 · AI · **Transparent PNG**
+
+> 3D render, same style as iso-nri: puzzled homeowner under three floating 3D question marks, manager pointing at a folder, white house and palm. Cropped at the bottom: shown flush on the box edge.
+
+### `public/images/pop/about-team.webp` ✅
+1122×1402 · AI · **Transparent PNG**
+
+> 3D render, same style as iso-nri, 4:5: four-storey white apartment block, three managers in light blue shirts with a tablet, clipboard and keys.
+
 ## blog
 
 ### `public/images/blog/furnished-vs-unfurnished.webp` ✅

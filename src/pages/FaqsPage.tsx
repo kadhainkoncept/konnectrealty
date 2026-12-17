@@ -10,7 +10,10 @@ export default function FaqsPage() {
         title="Property Management FAQs Chennai | NRI Landlord Help | Konnect Realty"
         description="Answers to common questions about property management, tenant screening, fees, NRI support and real estate services in Chennai."
       />
-      <PageHero variant="center" label="FAQs" strong="Questions," soft="answered." lead="Everything owners, landlords and NRIs usually ask us before handing over their property." />
+      <PageHero variant="center" label="FAQs" strong="Questions," soft="answered." lead="Everything owners, landlords and NRIs usually ask us before handing over their property."
+        pop="popFaq"
+        popFlush
+      />
       <FaqTabs
         groups={[
           { label: 'About Konnect Realty', faqs: generalFaqs },

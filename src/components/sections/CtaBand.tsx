@@ -1,26 +1,23 @@
 import { site } from '../../data/site'
+import { useParallax } from '../../hooks/useParallax'
 import { Button } from '../ui/Button'
 import { Img } from '../ui/Img'
 import { Reveal } from '../ui/Reveal'
 
 /**
  * The closing call to action, identical on every page (rendered once by RootLayout):
- * a light panel with the 3D house bleeding off its bottom-left corner.
+ * a light panel with the 3D villa standing in it and rising out of its top edge.
  */
 export function CtaBand() {
+  const art = useParallax<HTMLDivElement>(-0.05)
   return (
-    <section className="bg-white pb-20 sm:pb-28">
+    <section className="bg-white pt-10 pb-20 sm:pt-16 sm:pb-28">
       <div className="container-x">
-        <div className="relative grid overflow-hidden rounded-[2rem] bg-mist lg:grid-cols-12">
-          <Reveal variant="clip" className="relative order-2 min-h-[300px] overflow-hidden sm:min-h-[420px] lg:order-1 lg:col-span-5 lg:min-h-[460px]">
-            <Img
-              asset="isoHouse"
-              decorative
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="absolute bottom-0 left-0 h-auto w-[min(115%,640px)] -translate-x-[6%] translate-y-[4%] max-w-none"
-            />
-          </Reveal>
-          <div className="order-1 flex flex-col justify-center p-7 sm:p-12 lg:order-2 lg:col-span-7 lg:py-16 lg:pr-16 lg:pl-4">
+        <div className="relative grid lg:grid-cols-12 lg:items-end">
+          {/* The panel starts lower on desktop so the villa clears its top edge */}
+          <div aria-hidden className="absolute inset-0 rounded-[2rem] bg-mist sm:rounded-[2.5rem] lg:top-28" />
+
+          <div className="relative order-1 p-7 sm:p-12 lg:order-2 lg:col-span-7 lg:pt-40 lg:pr-16 lg:pb-16 lg:pl-6">
             <Reveal className="label text-blue">Free property evaluation</Reveal>
             <Reveal delay={80}>
               <h2 className="display-lg mt-4 max-w-xl">
@@ -40,6 +37,13 @@ export function CtaBand() {
               </Button>
             </Reveal>
           </div>
+
+          <Reveal delay={120} className="relative order-2 px-6 pb-6 sm:px-12 sm:pb-10 lg:order-1 lg:col-span-5 lg:px-8 lg:pb-8">
+            <div ref={art} className="relative mx-auto max-w-[460px] will-change-transform">
+              <span aria-hidden className="absolute inset-x-[12%] bottom-[1%] h-[6%] rounded-[50%] bg-ink/25 blur-2xl" />
+              <Img asset="popCtaVilla" sizes="(min-width: 1024px) 34vw, 90vw" className="relative w-full" />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

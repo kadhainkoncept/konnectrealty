@@ -1,13 +1,13 @@
 import { services } from '../../data/services'
 import { Button } from '../ui/Button'
 import { Check } from '../ui/Icons'
-import { Img } from '../ui/Img'
+import { PopFrame } from '../ui/PopFrame'
 import { Reveal } from '../ui/Reveal'
 
 /** Offering titles, verbatim from the Property Management page. */
 const checks = [services[0].offerings[1].title, services[0].offerings[3].title, services[0].offerings[0].title]
 
-/** The page's black band: statement and checklist on black, the NRI illustration on a light card. */
+/** The page's black band: statement and checklist on black, the NRI render rising out of a light box. */
 export function NriSection() {
   return (
     <section className="bg-ink py-20 text-white sm:py-32">
@@ -38,9 +38,7 @@ export function NriSection() {
           </Reveal>
         </div>
         <Reveal delay={120} className="lg:col-span-6">
-          <div className="grid aspect-square place-items-center rounded-[2rem] bg-mist p-8 sm:aspect-[5/4]">
-            <Img asset="isoNri" sizes="(min-width: 1024px) 40vw, 90vw" className="max-h-full w-auto max-w-full object-contain" />
-          </div>
+          <PopFrame asset="isoNri" sizes="(min-width: 1024px) 40vw, 90vw" start={34} imgClassName="mx-auto w-[88%] max-w-[560px] pb-6 sm:pb-10" />
         </Reveal>
       </div>
     </section>
