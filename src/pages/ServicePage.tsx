@@ -1,6 +1,4 @@
 import { Link, useLocation } from 'react-router-dom'
-import { ContactSection } from '../components/sections/ContactSection'
-import { CtaBand } from '../components/sections/CtaBand'
 import { FaqSection } from '../components/sections/FaqSection'
 import { PageHero } from '../components/sections/PageHero'
 import { StepsSection } from '../components/sections/StepsSection'
@@ -33,13 +31,13 @@ export default function ServicePage() {
         image={service.image}
         render={service.render}
       >
-        <Button href="#evaluation">Let’s Konnect</Button>
+        <Button to="/contact/" variant="blue">Let’s Konnect</Button>
       </PageHero>
 
       {/* Overview: centred statement that lights up as it scrolls */}
       <section className="bg-white py-20 sm:py-28 text-center sm:py-36">
         <div className="container-x">
-          <Reveal className="label text-sand-dark">Overview</Reveal>
+          <Reveal className="label text-blue">Overview</Reveal>
           <ScrollWords segments={[{ text: service.intro[0] }]} className="display-md mx-auto mt-8 max-w-5xl" />
           {service.intro.slice(1).map((p, i) => (
             <Reveal key={i} as="p" delay={80} className="mx-auto mt-10 max-w-2xl text-xl leading-relaxed text-ink/60">
@@ -80,14 +78,23 @@ export default function ServicePage() {
 
       <StepsSection variant="timeline" strong="How It" soft="Works." steps={service.steps} label="Steps" />
 
-      <CtaBand
-        variant="inset"
-        strong={service.cta.title}
-        text={service.cta.text}
-        image={service.image}
-        marquee={[service.shortName, 'Chennai', 'Konnect Realty']}
-        button={{ label: 'Grab Your Free Property Evaluation', to: '#evaluation' }}
-      />
+      {/* Service-specific prompt: a blue banner, like a short summary of the outcome */}
+      <section className="bg-white pb-20 sm:pb-28">
+        <div className="container-x">
+          <Reveal className="relative overflow-hidden rounded-[2rem] bg-blue p-8 text-white sm:p-12 lg:p-14">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <p className="text-sm text-white/70">The result?</p>
+                <h2 className="mt-3 text-[clamp(1.6rem,2.8vw,2.5rem)] leading-tight tracking-[-0.03em]">{service.cta.title}</h2>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">{service.cta.text}</p>
+              </div>
+              <div className="lg:col-span-4 lg:flex lg:justify-end">
+                <Button to="/contact/" variant="light">Get My Free Evaluation</Button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <FaqSection variant="columns" faqs={service.faqs} showAllLink={false} />
 
@@ -102,13 +109,13 @@ export default function ServicePage() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {others.map((s, i) => (
               <Reveal key={s.path} delay={i * 90}>
-                <Link to={s.path} className="group flex h-full flex-col rounded-[1.75rem] bg-white p-6 transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(28,25,21,0.12)]">
-                  <div className="grid aspect-[4/3] place-items-center rounded-[1.25rem] bg-[radial-gradient(circle_at_50%_42%,#fbefe1,#f4e0c8_60%,#e9cdab)]">
+                <Link to={s.path} className="group flex h-full flex-col rounded-[1.75rem] bg-white p-6 transition-shadow duration-500 hover:shadow-[0_24px_50px_rgba(11,11,12,0.08)]">
+                  <div className="grid aspect-[4/3] place-items-center rounded-[1.25rem] bg-mist">
                     <Img
                       asset={s.render}
                       sizes="(min-width: 768px) 22vw, 70vw"
                       decorative
-                      className="max-h-[78%] w-[70%] object-contain drop-shadow-[0_20px_20px_rgba(110,80,40,0.25)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:scale-105"
+                      className="max-h-[78%] w-[70%] object-contain transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:scale-105"
                     />
                   </div>
                   <div className="mt-6 flex items-center justify-between gap-4 px-2 pb-2">
@@ -124,7 +131,6 @@ export default function ServicePage() {
         </div>
       </section>
 
-      <ContactSection />
     </>
   )
 }

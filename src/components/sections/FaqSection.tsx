@@ -41,7 +41,7 @@ export function FaqSection({
         {schemaFaqs && <FaqSchema faqs={schemaFaqs} />}
         <div className="container-x">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex rounded-full border border-ink/15 px-4 py-1.5 text-sm font-medium text-sand-dark">FAQs</span>
+            <span className="inline-flex rounded-full border border-ink/15 px-4 py-1.5 text-sm font-medium text-blue">FAQs</span>
             <TwoTone strong={strong} soft={soft} className="display-lg mt-6" />
           </Reveal>
           <div className="mt-16 grid items-start gap-6 lg:grid-cols-2">

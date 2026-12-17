@@ -1,117 +1,136 @@
+import { useEffect, useState } from 'react'
+import { useInView } from '../../hooks/useInView'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { approach, coreValues, differentiators, whyChoose } from '../../data/content'
 import { site } from '../../data/site'
 import { Reveal } from '../ui/Reveal'
 import { TwoTone } from '../ui/TwoTone'
 
-/** Core values as a bento: the first value large on sand, the rest on quiet tiles. */
+/**
+ * Core values as a selector on black: the five titles on the left, the chosen one shown
+ * large on the right. It steps through them on its own until someone picks one.
+ */
 export function ValuesPanels() {
-  const spans = ['lg:col-span-5 lg:row-span-2', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-4']
+  const [active, setActive] = useState(0)
+  const [touched, setTouched] = useState(false)
+  const [ref, inView] = useInView<HTMLDivElement>('0px 0px -30% 0px')
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    if (!inView || touched || reduced) return
+    const id = window.setInterval(() => setActive((a) => (a + 1) % coreValues.length), 4500)
+    return () => window.clearInterval(id)
+  }, [inView, touched, reduced])
+
+  const v = coreValues[active]
   return (
-    <section className="bg-ink py-20 text-white sm:py-36">
-      <div className="container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Reveal>
-            <TwoTone strong="Our Core" soft="Values." invert />
-          </Reveal>
-          <Reveal delay={100} as="p" className="max-w-sm text-white/55">
-            Five principles behind every tenant we place and every property we look after.
-          </Reveal>
-        </div>
-        <ul className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-12">
-          {coreValues.map((v, i) => (
-            <Reveal
-              as="li"
-              key={v.title}
-              delay={i * 70}
-              className={`flex min-h-[220px] flex-col justify-between gap-8 rounded-[1.75rem] p-7 sm:p-9 ${spans[i]} ${
-                i === 0 ? 'bg-sand text-ink md:col-span-2 lg:col-span-5' : 'border border-white/10 bg-white/[0.05] transition-colors duration-500 hover:bg-white/[0.09]'
-              }`}
-            >
-              <span className={`text-sm tabular-nums ${i === 0 ? 'text-ink/60' : 'text-white/45'}`}>{String(i + 1).padStart(2, '0')}</span>
+    <section className="bg-ink py-20 text-white sm:py-32">
+      <div ref={ref} className="container-x">
+        <Reveal className="max-w-2xl">
+          <TwoTone strong="Our core" soft="values." invert />
+        </Reveal>
+        <div className="mt-12 grid gap-8 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+          <ul className="lg:col-span-5" role="tablist" aria-label="Core values">
+            {coreValues.map((c, i) => (
+              <li key={c.title} className="border-t border-white/10 last:border-b">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={active === i}
+                  onClick={() => {
+                    setTouched(true)
+                    setActive(i)
+                  }}
+                  className={`flex w-full items-center gap-5 py-5 text-left text-[clamp(1.15rem,1.8vw,1.5rem)] tracking-tight transition-colors duration-300 ${
+                    active === i ? 'text-white' : 'text-white/40 hover:text-white/75'
+                  }`}
+                >
+                  <span className={`text-sm tabular-nums transition-colors ${active === i ? 'text-blue' : ''}`}>{String(i + 1).padStart(2, '0')}</span>
+                  {c.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div role="tabpanel" className="relative overflow-hidden rounded-[2rem] bg-blue p-8 sm:p-12 lg:col-span-7">
+            <div key={active} className="animate-settle flex min-h-[260px] flex-col justify-between gap-10 sm:min-h-[320px]">
+              <span className="text-[clamp(4rem,9vw,8rem)] leading-none tracking-[-0.05em] text-white/25 tabular-nums">{String(active + 1).padStart(2, '0')}</span>
               <div>
-                <h3 className={`font-medium tracking-tight ${i === 0 ? 'text-[clamp(1.8rem,3vw,2.75rem)] leading-tight' : 'text-xl'}`}>{v.title}</h3>
-                <p className={`mt-4 max-w-md leading-relaxed ${i === 0 ? 'text-lg text-ink/75' : 'text-white/60'}`}>{v.text}</p>
+                <h3 className="text-[clamp(1.8rem,3vw,2.75rem)] leading-tight tracking-tight">{v.title}</h3>
+                <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">{v.text}</p>
               </div>
-            </Reveal>
-          ))}
-        </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
 }
 
-/** "What sets us apart" as a bento grid of mixed-size cards. */
+/** "What sets us apart" as a numbered editorial list: one ruled row per point. */
 export function ApartBento() {
-  const spans = ['lg:col-span-2', '', '', 'lg:col-span-2', 'lg:col-span-2', '']
-  const tones = ['bg-ink text-white', 'bg-mist', 'border border-ink/15', 'bg-peach', 'bg-mist', 'border border-ink/15']
   return (
-    <section className="bg-white py-20 sm:py-36">
-      <div className="container-x">
-        <Reveal className="max-w-2xl">
-          <TwoTone strong="What Sets" soft="Us Apart." />
+    <section className="bg-white py-20 sm:py-32">
+      <div className="container-x grid gap-10 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <TwoTone strong="What sets" soft="us apart." />
         </Reveal>
-        <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="lg:col-span-8">
           {differentiators.map((d, i) => (
             <Reveal
               as="li"
               key={d.title}
-              delay={(i % 3) * 80}
-              className={`flex min-h-[260px] flex-col justify-between gap-10 rounded-[1.75rem] p-8 sm:p-10 ${spans[i]} ${tones[i]}`}
+              delay={(i % 3) * 60}
+              className="group grid gap-2 border-t border-ink/10 py-7 last:border-b sm:grid-cols-[4rem_1fr_1.2fr] sm:gap-8"
             >
-              <span
-                className={`grid size-11 place-items-center rounded-full text-sm tabular-nums ${i === 0 ? 'bg-white/10 text-white' : tones[i].includes('border') ? 'bg-mist' : 'bg-white'}`}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className={`font-medium tracking-tight ${spans[i] ? 'text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight' : 'text-xl'}`}>{d.title}</h3>
-                <p className={`mt-3 max-w-md ${i === 0 ? 'text-white/60' : 'text-ink/60'}`}>{d.text}</p>
-              </div>
+              <span className="text-sm text-ink/40 tabular-nums transition-colors duration-300 group-hover:text-blue">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="text-xl leading-snug tracking-tight transition-transform duration-500 group-hover:translate-x-1">{d.title}</h3>
+              <p className="leading-relaxed text-ink/60">{d.text}</p>
             </Reveal>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )
 }
 
-/** "Why owners choose us": the intro on its own tile beside a 2x2 bento of reasons. */
+/** "Why owners choose us": heading pinned on the left, cards that stack as you scroll on the right. */
 export function WhyChooseScroll() {
   return (
-    <section className="bg-mist py-20 sm:py-36">
-      <div className="container-x grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-        <Reveal className="flex flex-col justify-between gap-8 pb-4 md:col-span-2 lg:col-span-4 lg:row-span-2 lg:pr-6 lg:pb-0">
-          <TwoTone strong="Why Property Owners" soft="Choose Konnect Realty." />
-          <p className="text-lg leading-relaxed text-ink/65">{whyChoose.lead}</p>
-        </Reveal>
-        {whyChoose.items.map((w, i) => (
-          <Reveal
-            as="article"
-            key={w.title}
-            delay={i * 80}
-            className={`flex min-h-[280px] flex-col rounded-[1.75rem] p-7 sm:p-9 lg:col-span-4 ${i === 0 ? 'bg-ink text-white' : 'bg-white'}`}
-          >
-            <span className={`text-[3rem] leading-none font-semibold tracking-[-0.05em] tabular-nums sm:text-[4rem] ${i === 0 ? 'text-sand' : 'text-sand/70'}`}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-auto pt-8 text-2xl leading-tight font-medium tracking-tight">{w.title}</h3>
-            <p className={`mt-3 leading-relaxed ${i === 0 ? 'text-white/60' : 'text-ink/60'}`}>{w.text}</p>
+    <section className="bg-mist py-20 sm:py-32">
+      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <Reveal className="lg:sticky lg:top-32">
+            <TwoTone strong="Why property owners" soft="choose Konnect Realty." />
+            <p className="mt-6 text-lg leading-relaxed text-ink/65">{whyChoose.lead}</p>
           </Reveal>
-        ))}
+        </div>
+        <div className="space-y-5 lg:col-span-7">
+          {whyChoose.items.map((w, i) => (
+            <article
+              key={w.title}
+              className="rounded-[1.75rem] border border-ink/5 bg-white p-7 shadow-[0_18px_40px_-24px_rgba(11,11,12,0.25)] sm:p-10 lg:sticky"
+              style={{ top: `${8 + i * 1.25}rem` }}
+            >
+              <span className="grid size-11 place-items-center rounded-full bg-blue text-sm text-white tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-10 text-2xl leading-tight tracking-tight sm:mt-16">{w.title}</h3>
+              <p className="mt-3 max-w-lg leading-relaxed text-ink/60">{w.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
 }
 
-/** Approach as an editorial spread: serif pull-quote, then the rest in columns. */
+/** Approach as an editorial spread: a large pull-quote, then the rest in columns. */
 export function ApproachEditorial() {
   return (
-    <section className="bg-cream py-20 sm:py-36">
+    <section className="bg-white py-20 sm:py-32">
       <div className="container-x">
-        <Reveal className="label text-center text-sand-dark">Our Approach to Property Management and Real Estate</Reveal>
+        <Reveal className="label text-center text-blue">Our Approach to Property Management and Real Estate</Reveal>
         <Reveal delay={80} className="relative mx-auto mt-10 max-w-5xl text-center">
-          <span aria-hidden className="block font-serif text-[7rem] leading-[0.5] text-sand">“</span>
-          <p className="mt-2 font-serif text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.35] text-ink">{approach[0]}</p>
+          <span aria-hidden className="block text-[7rem] leading-[0.5] text-blue">“</span>
+          <p className="mt-2 text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.35] text-ink">{approach[0]}</p>
         </Reveal>
         <div className="mt-12 sm:mt-20 grid gap-10 border-t border-ink/15 pt-12 md:grid-cols-3">
           {approach.slice(1).map((p, i) => (
@@ -122,7 +141,7 @@ export function ApproachEditorial() {
         </div>
         <Reveal className="mt-14 flex justify-center">
           <span className="inline-flex items-center gap-4 rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-medium">
-            <span className="size-2 rounded-full bg-sand-dark" /> {site.membership}
+            <span className="size-2 rounded-full bg-blue" /> {site.membership}
           </span>
         </Reveal>
       </div>

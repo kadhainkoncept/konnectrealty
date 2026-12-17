@@ -1,4 +1,3 @@
-import { ContactSection } from '../components/sections/ContactSection'
 import { PageHero } from '../components/sections/PageHero'
 import { StatsBand } from '../components/sections/StatsBand'
 import { Testimonials } from '../components/sections/Testimonials'
@@ -22,7 +21,7 @@ export default function AboutPage() {
       <section className="bg-white py-20 sm:py-36">
         <div className="container-x grid gap-4 md:grid-cols-2 lg:grid-cols-12">
           <Reveal className="flex flex-col justify-between gap-10 rounded-[2rem] bg-mist p-7 sm:p-12 md:col-span-2 lg:col-span-6">
-            <span className="w-fit rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm font-medium text-sand-dark">Who We Are</span>
+            <span className="w-fit rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm font-medium text-blue">Who We Are</span>
             <div>
               <ScrollWords segments={[{ text: aboutWhoWeAre[0] }]} className="text-[clamp(1.35rem,2.1vw,1.9rem)] leading-snug font-medium tracking-[-0.02em]" />
               {aboutWhoWeAre.slice(1).map((p, i) => (
@@ -39,14 +38,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <StatsBand variant="bento" tone="cream" />
       <ValuesPanels />
+      <StatsBand variant="bento" tone="cream" />
       <ApartBento />
       <WhyChooseScroll />
       <ApproachEditorial />
 
       <Testimonials />
-      <ContactSection />
     </>
   )
 }

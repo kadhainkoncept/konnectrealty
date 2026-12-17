@@ -24,7 +24,7 @@ Save each image at the exact path under `public`. The site picks it up automatic
 ## hero
 
 ### `public/images/hero/hero-sky.jpg` ✅
-2304×1536 · AI
+1600×1067 · AI
 
 > Wide panoramic sky at golden hour over a calm South Indian coastal city (Chennai), soft peach and gold light fading to deep blue at the top, a faint low skyline silhouette along the very bottom edge, lots of empty sky for headline text, 16:10. Photorealistic architectural photography, natural light, warm and premium mood, shot on a full-frame camera, no text, no watermarks, no logos.
 
@@ -39,7 +39,7 @@ Save each image at the exact path under `public`. The site picks it up automatic
 > A single soft, fluffy white cumulus cloud lit by warm golden-hour light, isolated on a fully TRANSPARENT background (PNG), wide 7:3, realistic, soft edges, no sky colour.
 
 ### `public/images/hero/cloud-b.webp` ✅
-1774×887 · AI · **Transparent PNG**
+1600×800 · AI · **Transparent PNG**
 
 > A small wispy white cloud with gentle peach highlights, isolated on a fully TRANSPARENT background (PNG), 2:1, realistic, soft feathered edges.
 

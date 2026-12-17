@@ -17,7 +17,7 @@ export function SpotlightCard({ children, className = '' }: { children: ReactNod
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--x,50%)_var(--y,50%),rgba(204,182,157,0.16),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--x,50%)_var(--y,50%),rgba(29,132,240,0.10),transparent_65%)]"
       />
       <div className="relative">{children}</div>
     </div>

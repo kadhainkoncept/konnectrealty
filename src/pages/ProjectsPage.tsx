@@ -1,4 +1,3 @@
-import { CtaBand } from '../components/sections/CtaBand'
 import { PageHero } from '../components/sections/PageHero'
 import { ProjectCard } from '../components/sections/ProjectCard'
 import { Seo } from '../components/ui/Seo'
@@ -34,7 +33,6 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
-      <CtaBand variant="inset" marquee={['Adyar', 'Indira Nagar', 'Gandhi Nagar', 'Anna Nagar']} strong="Have a property with untapped potential?" soft="Let’s talk." button={{ label: 'Call Us Today', to: '/contact/' }} />
     </>
   )
 }

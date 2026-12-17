@@ -1,4 +1,3 @@
-import { CtaBand } from '../components/sections/CtaBand'
 import { PageHero } from '../components/sections/PageHero'
 import { PostCard } from '../components/sections/PostCard'
 import { Img } from '../components/ui/Img'
@@ -35,10 +34,10 @@ export default function BlogPage() {
                 <Img asset={featured.image} sizes="(min-width: 1024px) 60vw, 100vw" decorative className="aspect-video w-full object-cover transition-transform duration-1000 ease-[var(--ease-out-soft)] group-hover:scale-105" />
               </span>
               <span className="mt-7 flex items-center gap-3">
-                <span className="rounded-full bg-peach px-3 py-1 text-xs font-medium text-sand-dark">Latest</span>
+                <span className="rounded-full bg-sky px-3 py-1 text-xs font-medium text-blue">Latest</span>
                 <time dateTime={featured.date} className="text-sm text-ink/50">{fmt.format(new Date(featured.date))}</time>
               </span>
-              <h2 className="mt-4 max-w-2xl text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight font-medium tracking-tight transition-colors group-hover:text-sand-dark">{featured.title}</h2>
+              <h2 className="mt-4 max-w-2xl text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight font-medium tracking-tight transition-colors group-hover:text-blue">{featured.title}</h2>
             </a>
           </Reveal>
           <ul className="flex flex-col divide-y divide-ink/10 lg:col-span-5">
@@ -50,7 +49,7 @@ export default function BlogPage() {
                   </span>
                   <span className="min-w-0">
                     <time dateTime={p.date} className="text-sm text-ink/50">{fmt.format(new Date(p.date))}</time>
-                    <span className="mt-2 block text-lg leading-snug font-medium tracking-tight transition-colors group-hover:text-sand-dark">{p.title}</span>
+                    <span className="mt-2 block text-lg leading-snug font-medium tracking-tight transition-colors group-hover:text-blue">{p.title}</span>
                   </span>
                 </a>
               </Reveal>
@@ -71,7 +70,6 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-      <CtaBand variant="inset" marquee={['Tenants', 'Rent', 'Repairs', 'Paperwork']} strong="Need help with your property?" soft="Talk to an expert." />
     </>
   )
 }

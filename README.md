@@ -85,6 +85,8 @@ Current sources:
 - [ ] **Projects**: the live site has no write-up for Fika and Bhavyam. Short draft summaries were added in `data/content.ts`. Confirm them with the team and add the full stories.
 - [ ] **Hosting**: configure an SPA fallback so every URL serves `index.html` (Netlify `_redirects`, Vercel `rewrites`, or Apache/Nginx rule).
 - [ ] Marked drafts: homepage FAQ #2 (the live site repeats FAQ #1's answer) and the Plot & Farm intro (the live site repeats the Real Estate intro) were rewritten. Review them.
+- [ ] Draft section copy from the redesign (black + blue theme), not from the live site. Review it: "Everything your property needs, under one roof.", "Every corner, covered.", "From start to finish." / "We spend our time looking after your property, not selling to you.", "Our experience runs deep.", "You live abroad. Your property doesn’t have to feel far away.", the CTA line under "Your Property. Our Responsibility.", and the About headings "Our core values." / "What sets us apart."
+- [ ] OG/social image (`ogImage` in `src/data/assets.ts`) still shows the old sky render; regenerate it in the new illustration style.
 - [ ] New short lines added with the section redesign (not on the live site). Review them:
   - About values intro ("Five principles behind…"), in `sections/AboutSections.tsx`.
   - Stats bento heading "Konnect in numbers." and "Fifteen years of looking after homes…", in `sections/StatsBand.tsx`.

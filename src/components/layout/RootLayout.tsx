@@ -1,8 +1,10 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { CtaBand } from '../sections/CtaBand'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
 export function RootLayout() {
+  const { pathname } = useLocation()
   return (
     <>
       <a
@@ -14,6 +16,8 @@ export function RootLayout() {
       <Header />
       <main id="main">
         <Outlet />
+        {/* Same closing call to action on every page except Contact, which is the form itself. */}
+        {pathname !== '/contact/' && <CtaBand />}
       </main>
       <Footer />
       {/* Fresh page loads all share key "default"; key those by path so they never reuse another page's scroll. */}

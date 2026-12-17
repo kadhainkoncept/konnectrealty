@@ -35,7 +35,7 @@ export function Footer() {
             <div className="mt-16 grid gap-10 sm:grid-cols-[1fr_1.35fr_1fr]">
               <div>
                 <p className="text-sm text-white/45">Head Office</p>
-                <a href={site.address.mapUrl} target="_blank" rel="noreferrer" className="mt-4 block leading-relaxed hover:text-sand">
+                <a href={site.address.mapUrl} target="_blank" rel="noreferrer" className="mt-4 block leading-relaxed hover:text-blue">
                   {site.address.lines.map((l) => (
                     <span key={l} className="block">{l}</span>
                   ))}
@@ -43,7 +43,7 @@ export function Footer() {
               </div>
               <div>
                 <p className="text-sm text-white/45">Email Us</p>
-                <a href={`mailto:${site.email}`} className="mt-4 block hover:text-sand">{site.email}</a>
+                <a href={`mailto:${site.email}`} className="mt-4 block hover:text-blue">{site.email}</a>
                 <p className="mt-6 text-sm text-white/45">Office Hours</p>
                 <p className="mt-2">{site.hours}</p>
               </div>
@@ -51,7 +51,7 @@ export function Footer() {
                 <p className="text-sm text-white/45">Call Us</p>
                 <ul className="mt-4 space-y-1">
                   {site.phones.map((p) => (
-                    <li key={p.href}><a href={p.href} className="hover:text-sand">{p.label}</a></li>
+                    <li key={p.href}><a href={p.href} className="hover:text-blue">{p.label}</a></li>
                   ))}
                 </ul>
               </div>
@@ -63,7 +63,7 @@ export function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-[clamp(1.5rem,2.2vw,2rem)] font-medium tracking-tight transition-colors hover:text-sand">
+                  <Link to={l.to} className="text-[clamp(1.5rem,2.2vw,2rem)] font-medium tracking-tight transition-colors hover:text-blue">
                     {l.label}
                   </Link>
                 </li>
@@ -80,7 +80,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {site.social.map((s) => (
                   <li key={s.href}>
-                    <a href={s.href} target="_blank" rel="noreferrer" className="font-medium transition-colors hover:text-sand">{s.label}</a>
+                    <a href={s.href} target="_blank" rel="noreferrer" className="font-medium transition-colors hover:text-blue">{s.label}</a>
                   </li>
                 ))}
               </ul>
@@ -91,7 +91,7 @@ export function Footer() {
         {/* Giant wordmark */}
         <p
           aria-hidden
-          className="mt-14 sm:mt-24 text-[clamp(3.6rem,17vw,15.5rem)] leading-[0.8] font-bold tracking-[-0.03em] select-none"
+          className="mt-14 sm:mt-24 text-[clamp(3.6rem,17vw,15.5rem)] leading-[0.8] font-medium tracking-[-0.045em] select-none"
         >
           KONNECT
         </p>

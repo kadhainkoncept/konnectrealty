@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ContactSection } from '../components/sections/ContactSection'
 import { PageHero } from '../components/sections/PageHero'
 import { StatsBand } from '../components/sections/StatsBand'
 import { ArrowRight } from '../components/ui/Icons'
@@ -29,7 +28,7 @@ export default function ServicesPage() {
               <Reveal variant="clip" className={`relative min-h-[300px] overflow-hidden rounded-[2rem] lg:col-span-7 ${i % 2 ? 'md:order-2' : ''}`}>
                 <Link to={s.path} aria-label={s.name} className="group absolute inset-0">
                   <ParallaxImage asset={s.image} sizes="(min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw" speed={0.08} className="size-full" />
-                  <span className="absolute bottom-5 left-5 grid size-24 place-items-center rounded-[1.25rem] bg-[radial-gradient(circle_at_50%_42%,#fbefe1,#f4e0c8_60%,#e9cdab)] p-2 sm:size-28">
+                  <span className="absolute bottom-5 left-5 grid size-24 place-items-center rounded-[1.25rem] bg-mist p-2 sm:size-28">
                     <Img asset={s.render} sizes="112px" decorative className="max-h-full object-contain" />
                   </span>
                 </Link>
@@ -40,7 +39,7 @@ export default function ServicesPage() {
                 <p className="mt-4 leading-relaxed text-ink/65">{s.summary}</p>
                 <ul className="mt-6 grid gap-2 text-[15px] text-ink/80">
                   {s.offerings.map((o) => (
-                    <li key={o.title} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-sand-dark" />{o.title}</li>
+                    <li key={o.title} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-blue" />{o.title}</li>
                   ))}
                 </ul>
                 <Link to={s.path} className="group mt-auto inline-flex items-center gap-3 self-start pt-8 font-medium">
@@ -52,7 +51,6 @@ export default function ServicesPage() {
         </div>
       </section>
       <StatsBand variant="bento" />
-      <ContactSection />
     </>
   )
 }

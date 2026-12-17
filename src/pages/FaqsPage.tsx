@@ -1,4 +1,3 @@
-import { ContactSection } from '../components/sections/ContactSection'
 import { FaqTabs } from '../components/sections/FaqSection'
 import { PageHero } from '../components/sections/PageHero'
 import { Seo } from '../components/ui/Seo'
@@ -18,7 +17,6 @@ export default function FaqsPage() {
           { label: 'Property Management in Chennai', faqs: homeFaqs },
         ]}
       />
-      <ContactSection />
     </>
   )
 }

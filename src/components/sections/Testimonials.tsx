@@ -1,93 +1,93 @@
-import { useEffect, useState } from 'react'
-import { testimonials } from '../../data/testimonials'
-import { ParallaxImage } from '../ui/ParallaxImage'
+import { useRef, useState } from 'react'
+import type { AssetKey } from '../../data/assets'
+import { testimonials, type Testimonial } from '../../data/testimonials'
+import { ArrowRight } from '../ui/Icons'
+import { Img } from '../ui/Img'
 import { Reveal } from '../ui/Reveal'
 import { TwoTone } from '../ui/TwoTone'
 
+/** Photos placed between the quote cards. */
+const photos: AssetKey[] = ['testimonialPhoto', 'introInterior', 'aboutTeam', 'contactOffice']
+
 /**
- * Client reviews, the same on every page: a photo tile beside a quote tile with a
- * numbered switcher. It moves to the next review on its own and pauses on hover or focus.
+ * Client reviews, the same on every page: a swipeable row of black quote cards
+ * alternating with photo cards, with arrow buttons on larger screens.
  */
 export function Testimonials() {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const t = testimonials[active]
+  const track = useRef<HTMLUListElement>(null)
+  const items = testimonials.flatMap((t, i) => (i < photos.length ? [{ t }, { photo: photos[i] }] : [{ t }]))
 
-  useEffect(() => {
-    if (paused) return
-    const id = window.setTimeout(() => setActive((a) => (a + 1) % testimonials.length), 9000)
-    return () => window.clearTimeout(id)
-  }, [active, paused])
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current
+    if (!el) return
+    const card = el.querySelector('li')
+    el.scrollBy({ left: dir * ((card?.clientWidth ?? 320) + 16) * 2, behavior: 'smooth' })
+  }
 
   return (
-    <section className="bg-mist py-20 sm:py-36">
+    <section className="overflow-hidden bg-white py-20 sm:py-32">
       <div className="container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <Reveal>
-            <TwoTone strong="Hear From" soft="Happy Homeowners." />
+            <TwoTone strong="Our experience" soft="runs deep." className="display-lg" />
+            <p className="mt-4 max-w-md text-lg text-ink/60">Here is what owners and NRIs say about working with us.</p>
           </Reveal>
-          <Reveal delay={100} as="p" className="max-w-sm text-ink/55">
-            In their own words: owners and NRIs who trust us with their homes in Chennai.
-          </Reveal>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 lg:grid-cols-12">
-          <Reveal variant="clip" className="min-h-[320px] overflow-hidden rounded-[2rem] lg:col-span-5">
-            <ParallaxImage asset="testimonialPhoto" sizes="(min-width: 1024px) 40vw, 100vw" speed={0.06} className="size-full" />
-          </Reveal>
-          <Reveal
-            delay={100}
-            className="flex flex-col rounded-[2rem] bg-white p-7 sm:p-12 lg:col-span-7 lg:min-h-[560px]"
-          >
-            <div
-              className="flex h-full flex-col"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              onFocus={() => setPaused(true)}
-              onBlur={() => setPaused(false)}
-            >
-              <div className="flex items-start justify-between gap-6">
-                <span aria-hidden className="font-serif text-8xl leading-[0.6] text-sand-dark">“</span>
-                <span className="text-sm text-ink/45 tabular-nums">
-                  {String(active + 1).padStart(2, '0')} / {String(testimonials.length).padStart(2, '0')}
-                </span>
-              </div>
-              <figure key={active} className="mt-8 animate-[fadeUp_0.7s_var(--ease-out-soft)]" role="tabpanel">
-                <blockquote
-                  className={`font-serif leading-[1.55] text-ink ${t.quote.length > 420 ? 'text-[clamp(1rem,1.2vw,1.15rem)]' : 'text-[clamp(1.15rem,1.6vw,1.5rem)]'}`}
-                >
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-3">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-peach font-semibold text-sand-dark">
-                    {t.name.replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/, '').charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block font-medium">{t.name}</span>
-                    <span className="block text-sm text-ink/50">{t.location}</span>
-                  </span>
-                </figcaption>
-              </figure>
-              <div className="mt-auto flex flex-wrap gap-2 border-t border-ink/10 pt-8" role="tablist" aria-label="Testimonials">
-                {testimonials.map((item, i) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === active}
-                    aria-label={`Testimonial from ${item.name}`}
-                    onClick={() => setActive(i)}
-                    className={`grid size-11 place-items-center rounded-full text-sm transition-colors ${
-                      i === active ? 'bg-ink text-white' : 'bg-mist text-ink/55 hover:bg-sand/50'
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <Reveal delay={100} className="hidden gap-2 sm:flex">
+            {([-1, 1] as const).map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => scroll(d)}
+                aria-label={d < 0 ? 'Previous reviews' : 'Next reviews'}
+                className="grid size-12 place-items-center rounded-full border border-ink/15 transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              >
+                <ArrowRight className={`size-5 ${d < 0 ? 'rotate-180' : ''}`} />
+              </button>
+            ))}
           </Reveal>
         </div>
       </div>
+      <Reveal delay={150}>
+        <ul
+          ref={track}
+          className="mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:scroll-px-[max(100px,calc((100vw-1240px)/2))] lg:px-[max(100px,calc((100vw-1240px)/2))] [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((item, i) => (
+            <li key={i} className="w-[82vw] max-w-[340px] shrink-0 snap-start">
+              {'t' in item && item.t ? (
+                <QuoteCard t={item.t} />
+              ) : (
+                <Img asset={(item as { photo: AssetKey }).photo} decorative sizes="340px" className="h-full min-h-[420px] w-full rounded-[1.5rem] object-cover" />
+              )}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
+  )
+}
+
+function QuoteCard({ t }: { t: Testimonial }) {
+  const [open, setOpen] = useState(false)
+  const long = t.quote.length > 280
+  return (
+    <figure className="flex h-full min-h-[420px] flex-col rounded-[1.5rem] bg-ink p-7 text-white">
+      <span aria-hidden className="text-5xl leading-[0.6] text-blue">“</span>
+      <blockquote className={`mt-5 text-[15px] leading-relaxed text-white/85 ${long && !open ? 'line-clamp-[9]' : ''}`}>{t.quote}</blockquote>
+      {long && (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 self-start text-sm font-medium text-blue hover:underline">
+          {open ? 'Show less' : 'Read full review'}
+        </button>
+      )}
+      <figcaption className="mt-auto flex items-center gap-3 pt-8">
+        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold">
+          {t.name.replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/, '').charAt(0)}
+        </span>
+        <span>
+          <span className="block text-sm font-medium">{t.name}</span>
+          <span className="block text-sm text-white/50">{t.location}</span>
+        </span>
+      </figcaption>
+    </figure>
   )
 }

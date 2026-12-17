@@ -6,7 +6,7 @@ import { Img } from '../ui/Img'
 import { Reveal } from '../ui/Reveal'
 import { TwoTone } from '../ui/TwoTone'
 
-/** Pin positions on iso-villa.webp (percent of the image); copy is the Property Management offerings. */
+/** Pin positions on 3d/iso-villa.webp (percent of the image), in offering order. Re-place them if the image changes. */
 const pins = [
   { x: 38, y: 74 },
   { x: 50, y: 58 },
@@ -16,9 +16,9 @@ const pins = [
 const spots = services[0].offerings.map((o, i) => ({ ...o, ...pins[i] }))
 
 /**
- * Bento: the 3D villa from the old site with numbered points on one large tile, the four
- * Property Management offerings as tiles beside it. Pointing at a tile (or a pin) highlights
- * its pair; it steps through them on its own until someone picks one.
+ * "Every corner, covered": a cutaway home with numbered pins beside the four Property
+ * Management offerings as cards. Pins and cards highlight together; it steps through them
+ * on its own until someone picks one. A blue banner sums up the outcome.
  */
 export function HomeShowcase() {
   const [active, setActive] = useState(0)
@@ -39,54 +39,71 @@ export function HomeShowcase() {
   }
 
   return (
-    <div ref={ref} className="grid gap-4 xl:grid-cols-12">
-      {/* Model tile */}
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_55%_50%,#fbefe1_0%,#f4e0c8_60%,#ecd2b4_100%)] p-6 sm:p-10 xl:col-span-7">
-        <TwoTone strong="Every corner," soft="covered." className="display-md" />
-        <p className="mt-3 max-w-sm text-ink/60">Tap a point on the home to see what we take care of.</p>
-        <div className="relative mx-auto mt-6 aspect-[1250/1035] w-full max-w-[620px]">
-          <Img asset="isoVilla" sizes="(min-width: 1280px) 50vw, 100vw" className="size-full object-contain drop-shadow-[0_24px_24px_rgba(110,80,40,0.2)]" />
-          {spots.map((s, i) => (
-            <button
-              key={s.title}
-              type="button"
-              onClick={() => pick(i)}
-              aria-label={s.title}
-              aria-pressed={active === i}
-              className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-sm font-semibold shadow-[0_8px_20px_rgba(28,25,21,0.2)] transition-colors duration-300 sm:size-11 ${
-                active === i ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-ink hover:text-white'
-              }`}
-              style={{ left: `${s.x}%`, top: `${s.y}%` }}
-            >
-              {active === i && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-ink/25 motion-reduce:hidden" />}
-              <span className="relative">{i + 1}</span>
-            </button>
-          ))}
-        </div>
-      </Reveal>
+    <section className="bg-white py-20 sm:py-32">
+      <div ref={ref} className="container-x">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <TwoTone strong="Every corner," soft="covered." className="display-lg" />
+          <p className="mt-5 text-lg text-ink/60">Tap a point on the home to see what we take care of.</p>
+        </Reveal>
 
-      {/* Offering tiles */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:col-span-5 xl:grid-cols-2">
-        {spots.map((s, i) => (
-          <Reveal key={s.title} delay={i * 70} className="h-full">
-            <button
-              type="button"
-              onClick={() => pick(i)}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && pick(i)}
-              aria-pressed={active === i}
-              className={`flex h-full w-full flex-col rounded-[1.75rem] p-6 text-left transition-colors duration-500 sm:p-7 ${
-                active === i ? 'bg-ink text-white' : 'bg-mist text-ink hover:bg-sand/40'
-              }`}
-            >
-              <span className={`grid size-9 place-items-center rounded-full text-sm font-semibold tabular-nums ${active === i ? 'bg-white text-ink' : 'bg-white text-ink/70'}`}>
-                {i + 1}
-              </span>
-              <span className="mt-8 text-lg leading-snug font-medium tracking-tight sm:mt-auto sm:pt-10">{s.title}</span>
-              <span className={`mt-2 text-sm leading-relaxed ${active === i ? 'text-white/65' : 'text-ink/55'}`}>{s.text}</span>
-            </button>
+        <div className="mt-14 grid items-center gap-8 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="relative mx-auto w-full max-w-[600px] lg:col-span-7 lg:max-w-none">
+            <Img asset="isoVilla" sizes="(min-width: 1024px) 50vw, 100vw" className="w-full" />
+            {spots.map((s, i) => (
+              <button
+                key={s.title}
+                type="button"
+                onClick={() => pick(i)}
+                aria-label={s.title}
+                aria-pressed={active === i}
+                className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-sm font-semibold shadow-[0_6px_16px_rgba(11,11,12,0.18)] transition-colors duration-300 sm:size-10 ${
+                  active === i ? 'bg-blue text-white' : 'bg-white text-ink ring-1 ring-ink/15 hover:bg-ink hover:text-white'
+                }`}
+                style={{ left: `${s.x}%`, top: `${s.y}%` }}
+              >
+                {active === i && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-blue/30 motion-reduce:hidden" />}
+                <span className="relative">{i + 1}</span>
+              </button>
+            ))}
           </Reveal>
-        ))}
+
+          <ol className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {spots.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={i * 70}>
+                <button
+                  type="button"
+                  onClick={() => pick(i)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && pick(i)}
+                  aria-pressed={active === i}
+                  className={`h-full w-full rounded-[1.25rem] border bg-white p-5 text-left transition-[border-color,box-shadow] duration-500 ${
+                    active === i ? 'border-blue shadow-[0_12px_30px_rgba(29,132,240,0.14)]' : 'border-ink/10 hover:border-ink/25'
+                  }`}
+                >
+                  <span className="flex items-center gap-3 font-medium tracking-tight">
+                    <span
+                      className={`grid size-7 shrink-0 place-items-center rounded-full text-xs tabular-nums transition-colors duration-300 ${
+                        active === i ? 'bg-blue text-white' : 'bg-mist text-ink/60'
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    {s.title}
+                  </span>
+                  <span className="mt-2 block pl-10 text-[15px] leading-relaxed text-ink/60">{s.text}</span>
+                </button>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+
+        <Reveal className="relative mt-10 overflow-hidden rounded-[1.75rem] bg-blue px-7 py-8 text-white sm:mt-14 sm:px-12 sm:py-10">
+          <p className="text-sm text-white/70">The result?</p>
+          <p className="mt-2 max-w-3xl text-[clamp(1.25rem,2vw,1.75rem)] leading-snug tracking-[-0.02em]">
+            Tenants. Rent. Repairs. Paperwork. We handle the details, so your property stays secure, well-maintained and
+            profitable.
+          </p>
+        </Reveal>
       </div>
-    </div>
+    </section>
   )
 }

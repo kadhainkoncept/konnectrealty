@@ -124,7 +124,7 @@ const sections: { title: string; body: ReactNode }[] = [
     body: (
       <p>
         If you have any questions or suggestions about our Privacy Policy, please do not hesitate to contact us at{' '}
-        <a className="underline underline-offset-4 hover:text-sand-dark" href={`mailto:${site.email}`}>{site.email}</a> or {site.phones[0].label}.
+        <a className="underline underline-offset-4 hover:text-blue" href={`mailto:${site.email}`}>{site.email}</a> or {site.phones[0].label}.
       </p>
     ),
   },
@@ -151,7 +151,7 @@ export default function PrivacyPage() {
             {sections.map((s, i) => (
               <section key={s.title} id={`p-${i}`} className="scroll-mt-28">
                 <h2 className="text-2xl font-medium tracking-tight">{s.title}</h2>
-                <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/70 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:top-3 [&_li]:before:left-0 [&_li]:before:size-1.5 [&_li]:before:rounded-full [&_li]:before:bg-sand-dark [&_li]:before:content-[''] [&_ul]:space-y-2">
+                <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/70 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:top-3 [&_li]:before:left-0 [&_li]:before:size-1.5 [&_li]:before:rounded-full [&_li]:before:bg-blue [&_li]:before:content-[''] [&_ul]:space-y-2">
                   {s.body}
                 </div>
               </section>

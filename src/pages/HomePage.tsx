@@ -1,8 +1,7 @@
 import { BlogSection } from '../components/sections/BlogSection'
-import { CtaBand } from '../components/sections/CtaBand'
 import { FaqSection } from '../components/sections/FaqSection'
 import { HomeHero } from '../components/sections/HomeHero'
-import { IntroSection } from '../components/sections/IntroSection'
+import { HomeShowcase } from '../components/sections/HomeShowcase'
 import { NriSection } from '../components/sections/NriSection'
 import { ServicesList } from '../components/sections/ServicesList'
 import { StatsBand } from '../components/sections/StatsBand'
@@ -20,20 +19,19 @@ export default function HomePage() {
         description="Konnect Realty is a trusted property management company in Chennai for NRIs, landlords and homeowners: tenant placement, rent collection, maintenance, interiors, resale and plot management for 15+ years."
       />
       <HomeHero />
-      <IntroSection />
+      <ServicesList />
       <StatsBand />
+      <HomeShowcase />
       <StepsSection
-        strong="Property Ownership,"
-        soft="Simplified."
+        strong="From start"
+        soft="to finish."
         steps={services[0].steps}
         cta={{ label: 'Manage My Property', to: '/contact/' }}
       />
       <NriSection />
       <Testimonials />
-      <ServicesList />
       <FaqSection faqs={homeFaqs} />
       <BlogSection />
-      <CtaBand strong="Your Property." soft="Our Responsibility." text="Reliable Management for Valuable Properties." />
     </>
   )
 }

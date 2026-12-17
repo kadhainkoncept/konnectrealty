@@ -13,7 +13,7 @@ export type Service = {
   heroLead: string
   summary: string
   image: AssetKey
-  /** 3D isometric render from the old site, used in interactive sections. */
+  /** 3D render for this service (cards, page hero). */
   render: AssetKey
   intro: string[]
   offerLead: string

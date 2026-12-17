@@ -5,7 +5,7 @@ export function Logo({ invert = false, className = '' }: { invert?: boolean; cla
   return (
     <Link to="/" aria-label="Konnect Realty, home" className={`inline-flex flex-col leading-none ${className}`}>
       <span className={`text-[26px] font-bold tracking-[0.14em] ${invert ? 'text-white' : 'text-ink'}`}>KONNECT</span>
-      <span className={`mt-1 text-[9px] font-semibold tracking-[0.62em] ${invert ? 'text-white/60' : 'text-sand-dark'}`}>REALTY</span>
+      <span className={`mt-1 text-[9px] font-semibold tracking-[0.62em] ${invert ? 'text-white/60' : 'text-blue'}`}>REALTY</span>
     </Link>
   )
 }

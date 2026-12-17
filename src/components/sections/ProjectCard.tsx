@@ -21,7 +21,7 @@ export function ProjectCard({ project: p, index, className = '', sizes = '100vw'
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap gap-2 text-sm">
             <span className="rounded-full bg-white/15 px-4 py-1.5 backdrop-blur">{p.location}</span>
-            <span className="rounded-full bg-peach px-4 py-1.5 text-sand-dark">{p.category}</span>
+            <span className="rounded-full bg-sky px-4 py-1.5 text-blue">{p.category}</span>
           </div>
           <span className="text-sm text-white/60 tabular-nums">{String(index + 1).padStart(2, '0')}</span>
         </div>
@@ -32,7 +32,7 @@ export function ProjectCard({ project: p, index, className = '', sizes = '100vw'
             <button
               type="button"
               onClick={() => dialog.current?.showModal()}
-              className="group mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-medium text-ink transition-colors hover:bg-cream"
+              className="group mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-medium text-ink transition-colors hover:bg-mist"
             >
               Read the story
               <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -50,7 +50,7 @@ export function ProjectCard({ project: p, index, className = '', sizes = '100vw'
         >
           <div className="p-8 sm:p-12">
             <div className="flex items-start justify-between gap-6">
-              <p className="text-sm text-sand-dark">{p.location} · {p.category}</p>
+              <p className="text-sm text-blue">{p.location} · {p.category}</p>
               <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center rounded-full hover:bg-mist">
                 <Close className="size-5" />
               </button>

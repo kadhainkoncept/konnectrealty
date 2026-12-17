@@ -41,16 +41,16 @@ export function Header() {
               <div key={item.label} className="group relative">
                 <NavLink
                   to={item.to}
-                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[17px] text-ink transition-colors hover:bg-ink/5"
+                  className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] text-ink transition-colors hover:bg-ink/5"
                 >
                   {item.label}
                   <ChevronDown className="size-4 transition-transform duration-300 group-hover:rotate-180" />
                 </NavLink>
                 <div className="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <ul className="rounded-2xl bg-white p-2 shadow-[0_20px_60px_-20px_rgba(28,25,21,0.35)] ring-1 ring-ink/5">
+                  <ul className="rounded-2xl bg-white p-2 shadow-[0_20px_60px_-20px_rgba(11,11,12,0.35)] ring-1 ring-ink/5">
                     {item.children.map((c) => (
                       <li key={c.to}>
-                        <Link to={c.to} className="block rounded-xl px-4 py-3 transition-colors hover:bg-cream">
+                        <Link to={c.to} className="block rounded-xl px-4 py-3 transition-colors hover:bg-mist">
                           <span className="block font-medium">{c.label}</span>
                           {c.description && <span className="text-sm text-muted">{c.description}</span>}
                         </Link>
@@ -65,7 +65,7 @@ export function Header() {
                 to={item.to}
                 end
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-[17px] transition-colors hover:bg-ink/5 ${isActive ? 'font-medium' : ''}`
+                  `rounded-full px-4 py-2 text-[15px] transition-colors hover:bg-ink/5 ${isActive ? 'font-medium' : ''}`
                 }
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact/"
-            className="hidden whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-ink-soft sm:inline-flex"
           >
             Let’s Konnect
           </Link>

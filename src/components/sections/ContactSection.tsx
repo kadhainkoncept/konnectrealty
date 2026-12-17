@@ -44,7 +44,7 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
       body: (
         <span className="flex flex-col">
           {site.phones.map((p) => (
-            <a key={p.href} href={p.href} className="hover:text-sand-dark">{p.label}</a>
+            <a key={p.href} href={p.href} className="hover:text-blue">{p.label}</a>
           ))}
         </span>
       ),
@@ -52,13 +52,13 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
     {
       icon: Mail,
       title: 'Email',
-      body: <a href={`mailto:${site.email}`} className="break-all hover:text-sand-dark">{site.email}</a>,
+      body: <a href={`mailto:${site.email}`} className="break-all hover:text-blue">{site.email}</a>,
     },
     {
       icon: Pin,
       title: 'Visit',
       body: (
-        <a href={site.address.mapUrl} target="_blank" rel="noreferrer" className="hover:text-sand-dark">
+        <a href={site.address.mapUrl} target="_blank" rel="noreferrer" className="hover:text-blue">
           {site.address.lines.join(', ')}
         </a>
       ),
@@ -68,19 +68,19 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
 
   // Layout after the 21st.dev "contact cards" pattern: centred heading, a row of info cards, then the form.
   return (
-    <section id="evaluation" className="scroll-mt-20 bg-cream py-20 sm:py-36">
+    <section id="evaluation" className="scroll-mt-20 bg-mist py-20 sm:py-36">
       <div className="container-x">
         <div className={heading ? 'text-center' : 'sr-only'}>
-          <Reveal className="label text-sand-dark">Let’s Talk</Reveal>
+          <Reveal className="label text-blue">Let’s Talk</Reveal>
           <Reveal delay={80} className="mt-5">
-            <TwoTone strong="Konnect" soft="With Us." className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] font-semibold tracking-[-0.045em]" />
+            <TwoTone strong="Konnect" soft="With Us." className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] font-normal tracking-[-0.045em]" />
           </Reveal>
         </div>
 
         <ul className={`${heading ? "mt-10 sm:mt-16" : ""} grid gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4`}>
           {cards.map(({ icon: Icon, title, body }, i) => (
             <Reveal as="li" key={title} delay={i * 70} className="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 sm:flex-col sm:gap-0 sm:p-7">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-peach text-sand-dark">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky text-blue">
                 <Icon className="size-5" />
               </span>
               <div className="min-w-0">
@@ -99,7 +99,7 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
                 <h3 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-medium tracking-tight">For a Free Property Evaluation</h3>
                 <p className="mt-5 max-w-sm text-white/60">Share a few details about your property and our team will reach out to you.</p>
               </div>
-              <Img asset="isoNri" sizes="340px" decorative className="mx-auto hidden w-[78%] max-w-[340px] lg:block drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)]" />
+              <Img asset="isoNri" sizes="340px" decorative className="mx-auto hidden w-[78%] max-w-[340px] lg:block " />
             </div>
             <div className="p-6 sm:p-12 lg:col-span-7">
               {sent ? (
